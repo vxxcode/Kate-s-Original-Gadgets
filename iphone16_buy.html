@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="stylesheet" href="css/kg-shell.css">
+  <!-- Shared runtime: Supabase SDK (pinned), project config, data layer, page shell -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/kg-config.js"></script>
+  <script src="js/kg-core.js"></script>
+  <script src="js/kg-shell.js"></script>
+  <script src="js/kg-legacy.js"></script>
+  <style>
+    :focus-visible { outline: 3px solid #C86D8B; outline-offset: 2px; }
+    button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+    img { max-width: 100%; }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy iPhone 16 - Kate's Gadget</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <div id="kg-header"></div>
+
+  <main class="max-w-[1220px] mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+      <!-- LEFT COLUMN: Product Image -->
+      <div class="lg:col-span-7 relative flex flex-col items-center justify-center lg:sticky lg:top-24">
+        <div class="w-full max-w-[640px] rounded-3xl overflow-hidden bg-[#f6f6f8] flex items-center justify-center py-8 sm:py-10">
+          <img
+            id="product-image"
+            src="iphone16_buy1.webp"
+            alt="iPhone 16"
+            class="w-[340px] sm:w-[440px] h-auto object-contain mix-blend-multiply transition-all duration-300"
+          />
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Configuration & Pricing -->
+      <div class="lg:col-span-5 flex flex-col">
+
+        <!-- Eyebrow & Title -->
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#f77fbe] mb-1">IPHONE 16 LINEUP</span>
+        <h1 id="product-title" class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-2">iPhone 16</h1>
+
+        <!-- Price Block -->
+        <div class="mb-6">
+          <div id="main-price" class="text-2xl sm:text-[26px] font-bold text-gray-900 leading-tight">₱54,990.00</div>
+        </div>
+
+        <!-- Color Selector (5 Finishes) -->
+        <div class="mb-7">
+          <p class="text-sm font-semibold text-gray-900 mb-3">
+            Color - <span id="selected-color-label" class="font-semibold">Ultramarine</span>
+          </p>
+          <div class="flex items-center gap-3">
+            <!-- Ultramarine Swatch (Default Selected) -->
+            <button
+              type="button"
+              data-color="Ultramarine"
+              data-img="iphone16_buy1.webp"
+              class="color-swatch w-8 h-8 rounded-full p-0.5 border-2 border-[#f77fbe] transition flex items-center justify-center cursor-pointer"
+              title="Ultramarine"
+            >
+              <span class="w-full h-full rounded-full bg-[#4F68C6] border border-gray-300 block"></span>
+            </button>
+
+            <!-- Teal Swatch -->
+            <button
+              type="button"
+              data-color="Teal"
+              data-img="iphone16_buy2.webp"
+              class="color-swatch w-8 h-8 rounded-full p-0.5 border-2 border-transparent transition flex items-center justify-center cursor-pointer"
+              title="Teal"
+            >
+              <span class="w-full h-full rounded-full bg-[#68A8A6] border border-gray-300 block"></span>
+            </button>
+
+            <!-- Pink Swatch -->
+            <button
+              type="button"
+              data-color="Pink"
+              data-img="iphone16_buy3.webp"
+              class="color-swatch w-8 h-8 rounded-full p-0.5 border-2 border-transparent transition flex items-center justify-center cursor-pointer"
+              title="Pink"
+            >
+              <span class="w-full h-full rounded-full bg-[#F3A8D0] border border-gray-300 block"></span>
+            </button>
+
+            <!-- White Swatch -->
+            <button
+              type="button"
+              data-color="White"
+              data-img="iphone16_buy4.webp"
+              class="color-swatch w-8 h-8 rounded-full p-0.5 border-2 border-transparent transition flex items-center justify-center cursor-pointer"
+              title="White"
+            >
+              <span class="w-full h-full rounded-full bg-[#F5F5F7] border border-gray-300 block"></span>
+            </button>
+
+            <!-- Black Swatch -->
+            <button
+              type="button"
+              data-color="Black"
+              data-img="iphone16_buy5.webp"
+              class="color-swatch w-8 h-8 rounded-full p-0.5 border-2 border-transparent transition flex items-center justify-center cursor-pointer"
+              title="Black"
+            >
+              <span class="w-full h-full rounded-full bg-[#2B2C2E] border border-gray-400 block"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Model Selector -->
+        <div class="mb-7">
+          <p class="text-sm font-semibold text-gray-900 mb-2.5">Model</p>
+          <div class="flex flex-col gap-3">
+            <button
+              type="button"
+              data-model="iPhone 16"
+              data-base-offset="0"
+              data-display-size="6.1-inch"
+              class="model-btn w-full text-left rounded-xl border-2 border-[#f77fbe] px-4 py-3.5 text-sm font-semibold text-gray-900 bg-white flex items-center justify-between transition cursor-pointer"
+            >
+              <span>iPhone 16</span>
+              <span class="text-xs font-normal text-gray-500">6.1-inch display</span>
+            </button>
+
+            <button
+              type="button"
+              data-model="iPhone 16 Plus"
+              data-base-offset="8000"
+              data-display-size="6.7-inch"
+              class="model-btn w-full text-left rounded-xl border border-gray-300 hover:border-gray-400 px-4 py-3.5 text-sm font-semibold text-gray-900 bg-white flex items-center justify-between transition cursor-pointer"
+            >
+              <span>iPhone 16 Plus</span>
+              <span class="text-xs font-normal text-gray-500">6.7-inch display</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Capacity Selector -->
+        <div class="mb-6">
+          <p class="text-sm font-semibold text-gray-900 mb-2.5">Capacity</p>
+          <div class="flex flex-col gap-3">
+            <button
+              type="button"
+              data-capacity="128GB"
+              data-base-price="54990"
+              class="capacity-btn w-full text-left rounded-xl border-2 border-[#f77fbe] px-4 py-3.5 text-sm font-semibold text-gray-900 bg-white flex items-center justify-between transition cursor-pointer"
+            >
+              <span>128GB</span>
+              <span class="capacity-price-label text-xs font-normal text-gray-500">₱54,990.00</span>
+            </button>
+
+            <button
+              type="button"
+              data-capacity="256GB"
+              data-base-price="61990"
+              class="capacity-btn w-full text-left rounded-xl border border-gray-300 hover:border-gray-400 px-4 py-3.5 text-sm font-semibold text-gray-900 bg-white flex items-center justify-between transition cursor-pointer"
+            >
+              <span>256GB</span>
+              <span class="capacity-price-label text-xs font-normal text-gray-500">₱61,990.00</span>
+            </button>
+
+            <button
+              type="button"
+              data-capacity="512GB"
+              data-base-price="73990"
+              class="capacity-btn w-full text-left rounded-xl border border-gray-300 hover:border-gray-400 px-4 py-3.5 text-sm font-semibold text-gray-900 bg-white flex items-center justify-between transition cursor-pointer"
+            >
+              <span>512GB</span>
+              <span class="capacity-price-label text-xs font-normal text-gray-500">₱73,990.00</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quantity & Add to Cart Row -->
+        <div class="mb-6">
+          <p class="text-sm font-semibold text-gray-900 mb-2.5">Quantity</p>
+          <div class="flex items-center gap-3">
+            <!-- Quantity Box -->
+            <div class="inline-flex items-center justify-between w-36 shrink-0 h-12 rounded-xl border border-gray-300 bg-white px-2">
+              <button
+                id="qty-minus"
+                type="button"
+                class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition text-base font-medium cursor-pointer"
+                aria-label="Decrease quantity"
+              >
+                &minus;
+              </button>
+              <span id="qty-value" class="text-sm font-semibold text-gray-900 select-none">1</span>
+              <button
+                id="qty-plus"
+                type="button"
+                class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition text-base font-medium cursor-pointer"
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+            </div>
+
+            <!-- Add to Cart Button -->
+            <button
+              id="add-to-cart-btn"
+              type="button"
+              class="flex-1 h-12 bg-[#f77fbe] hover:bg-[#e569ad] active:scale-[0.99] text-white text-sm font-semibold px-6 rounded-full shadow-xs transition cursor-pointer"
+            >
+              Add to cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+<!-- PRODUCT CONFIGURATOR SCRIPT -->
+  <script>
+    (() => {
+      let selectedModel = 'iPhone 16';
+      let modelOffset = 0;
+      let selectedColor = 'Ultramarine';
+      let selectedCapacity = '128GB';
+      let baseCapacityPrice = 54990;
+      let selectedImg = 'iphone16_buy1.webp';
+      let quantity = 1;
+
+      const productTitle = document.getElementById('product-title');
+      const colorSwatches = document.querySelectorAll('.color-swatch');
+      const colorLabel = document.getElementById('selected-color-label');
+      const productImg = document.getElementById('product-image');
+
+      const modelBtns = document.querySelectorAll('.model-btn');
+      const capacityBtns = document.querySelectorAll('.capacity-btn');
+      const mainPrice = document.getElementById('main-price');
+
+      const qtyValue = document.getElementById('qty-value');
+      const qtyMinus = document.getElementById('qty-minus');
+      const qtyPlus = document.getElementById('qty-plus');
+
+      const addToCartBtn = document.getElementById('add-to-cart-btn');
+      const cartBadge = document.getElementById('cartBadge');
+
+      const overviewDesc = document.getElementById('overview-description');
+      const overviewDisplaySize = document.getElementById('overview-display-size');
+
+      function formatPHP(amount) {
+        return '₱' + amount.toLocaleString('en-PH', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function updatePricing() {
+        capacityBtns.forEach(btn => {
+          const tierPrice = Number(btn.dataset.basePrice) + modelOffset;
+          const label = btn.querySelector('.capacity-price-label');
+          if (label) label.textContent = formatPHP(tierPrice);
+        });
+
+        if (mainPrice) {
+          const unitPrice = baseCapacityPrice + modelOffset;
+          mainPrice.textContent = formatPHP(unitPrice * quantity);
+        }
+      }
+
+      // Color Selector
+      colorSwatches.forEach(swatch => {
+        swatch.addEventListener('click', () => {
+          colorSwatches.forEach(s => s.classList.replace('border-[#f77fbe]', 'border-transparent'));
+          swatch.classList.replace('border-transparent', 'border-[#f77fbe]');
+
+          selectedColor = swatch.dataset.color;
+          selectedImg = swatch.dataset.img;
+
+          if (colorLabel) colorLabel.textContent = selectedColor;
+          if (productImg) {
+            productImg.onerror = () => {
+              productImg.onerror = null;
+              productImg.src = 'iphone16_buy1.webp';
+            };
+            productImg.src = selectedImg;
+          }
+        });
+      });
+
+      // Model Selector (iPhone 16 / iPhone 16 Plus)
+      modelBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          modelBtns.forEach(b => {
+            b.classList.remove('border-2', 'border-[#f77fbe]');
+            b.classList.add('border', 'border-gray-300');
+          });
+          btn.classList.remove('border', 'border-gray-300');
+          btn.classList.add('border-2', 'border-[#f77fbe]');
+
+          selectedModel = btn.dataset.model;
+          modelOffset = Number(btn.dataset.baseOffset);
+          const displaySize = btn.dataset.displaySize;
+
+          if (productTitle) productTitle.textContent = selectedModel;
+          if (overviewDisplaySize) overviewDisplaySize.textContent = displaySize;
+          if (overviewDesc) {
+            overviewDesc.textContent = `${selectedModel}. ${displaySize} Super Retina XDR display, Camera Control, 48MP Fusion camera with 2x optical-quality zoom, big boost in battery life, and A18 chip.`;
+          }
+
+          updatePricing();
+        });
+      });
+
+      // Storage Capacity Selector (128GB, 256GB, 512GB)
+      capacityBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          capacityBtns.forEach(b => {
+            b.classList.remove('border-2', 'border-[#f77fbe]');
+            b.classList.add('border', 'border-gray-300');
+          });
+          btn.classList.remove('border', 'border-gray-300');
+          btn.classList.add('border-2', 'border-[#f77fbe]');
+
+          selectedCapacity = btn.dataset.capacity;
+          baseCapacityPrice = Number(btn.dataset.basePrice);
+          updatePricing();
+        });
+      });
+
+      // Quantity Selector
+      if (qtyMinus && qtyPlus && qtyValue) {
+        qtyMinus.addEventListener('click', () => {
+          if (quantity > 1) {
+            quantity--;
+            qtyValue.textContent = quantity;
+            updatePricing();
+          }
+        });
+
+        qtyPlus.addEventListener('click', () => {
+          quantity++;
+          qtyValue.textContent = quantity;
+          updatePricing();
+        });
+      }
+
+      // Add to Cart
+      if (addToCartBtn) {
+        addToCartBtn.addEventListener('click', () => {
+          const unitPrice = baseCapacityPrice + modelOffset;
+          const modelSlug = selectedModel.toLowerCase().replace(/\s+/g, '-');
+          const colorSlug = selectedColor.toLowerCase().replace(/\s+/g, '-');
+
+          const productItem = {
+            id: `iphone16:${modelSlug}:${colorSlug}:${selectedCapacity.toLowerCase()}`,
+            name: `${selectedModel} (${selectedColor}, ${selectedCapacity})`,
+            price: unitPrice,
+            image: productImg ? productImg.getAttribute('src') : selectedImg,
+            quantity: quantity
+          };
+
+          addToCart({ ...productItem, quantity: quantity });
+
+          const originalText = addToCartBtn.textContent;
+          addToCartBtn.textContent = 'Added to cart';
+          addToCartBtn.classList.replace('bg-[#f77fbe]', 'bg-gray-900');
+
+          setTimeout(() => {
+            addToCartBtn.textContent = originalText;
+            addToCartBtn.classList.replace('bg-gray-900', 'bg-[#f77fbe]');
+          }, 1400);
+        });
+      }
+    })();
+  </script>
+
+  <!-- OVERVIEW SECTION (Description & Features) -->
+  <section class="max-w-[1220px] mx-auto px-4 sm:px-6 pb-24">
+    <div class="border-t border-gray-200 pt-8">
+
+      <!-- Collapsible Overview Header -->
+      <button
+        type="button"
+        onclick="const body = document.getElementById('overview-content'); const icon = document.getElementById('overview-chevron'); body.classList.toggle('hidden'); icon.classList.toggle('rotate-180');"
+        class="w-full flex items-center justify-between text-left mb-6 group cursor-pointer"
+      >
+        <span class="text-sm font-semibold text-[#F77FBE] group-hover:text-[#D65F9E] transition-colors">
+          Overview
+        </span>
+        <svg
+          id="overview-chevron"
+          class="w-4 h-4 text-gray-400 transition-transform duration-200"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
+
+      <!-- Overview Body -->
+      <div id="overview-content" class="space-y-10">
+
+        <!-- Description Row -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+          <h2 class="md:col-span-4 text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+            Description
+          </h2>
+          <p id="overview-description" class="md:col-span-8 text-sm text-gray-700 leading-relaxed">
+            iPhone 16. 6.1-inch Super Retina XDR display, Camera Control, 48MP Fusion camera with 2x optical-quality zoom, big boost in battery life, and A18 chip.
+          </p>
+        </div>
+
+        <!-- Features Row -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start pt-2">
+          <h2 class="md:col-span-4 text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+            Features
+          </h2>
+          <ul class="md:col-span-8 list-disc pl-5 space-y-2.5 text-sm text-gray-700 leading-relaxed marker:text-gray-400">
+            <li>
+              <strong class="font-semibold text-gray-900">FIVE VIBRANT COLORS. COLOR-INFUSED GLASS</strong>—Built to last with an aerospace-grade aluminum enclosure and color-infused back glass in Ultramarine, Teal, Pink, White, and Black.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">SUPER RETINA XDR DISPLAY</strong>—A <span id="overview-display-size">6.1-inch</span> OLED all-screen display with Dynamic Island, True Tone, and up to 2,000 nits peak outdoor brightness.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">LATEST-GENERATION CERAMIC SHIELD</strong>—Front glass formulation that is 2x tougher than any smartphone glass for everyday drop and scratch protection.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">CAMERA CONTROL</strong>—Quickly launch the camera and slide your finger to adjust zoom, exposure, or depth of field without lifting a finger.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">48MP FUSION CAMERA SYSTEM</strong>—Two cameras in one with super-high-resolution 24MP and 48MP photos, optical-quality 2x Telephoto, and a 12MP Ultra Wide camera with autofocus for macro photography.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">12MP TRUEDEPTH FRONT CAMERA</strong>—Autofocus with Focus Pixels, Photonic Engine, Deep Fusion, and 4K60 Dolby Vision video recording.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">A18 CHIP. SUPERFAST. SUPERSMART</strong>—6-core CPU, 5-core GPU, and 16-core Neural Engine built for Apple Intelligence, next-generation Photographic Styles, and console-level gaming.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">A BIG BOOST IN BATTERY LIFE</strong>—Up to 22 hours of video playback on iPhone 16 and up to 27 hours on iPhone 16 Plus, with USB-C and faster MagSafe wireless charging.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">ACTION BUTTON</strong>—Customizable fast track to your favorite feature—press and hold to toggle Silent mode, Flashlight, Voice Memo, Translate, or Shortcuts.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">APPLE INTELLIGENCE. PERSONAL, PRIVATE, POWERFUL</strong>—Built into iPhone 16 to help you write, express yourself, and get things done effortlessly.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">SAFETY &amp; CONNECTIVITY</strong>—Crash Detection, Emergency SOS, Wi-Fi 7, 5G cellular, and dual eSIM support for seamless international travel.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900">PRIVACY</strong>—Use Face ID to securely unlock, sign in, and pay.
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</body>
+</html>

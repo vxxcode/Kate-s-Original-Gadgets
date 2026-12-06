@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="stylesheet" href="css/kg-shell.css">
+  <!-- Shared runtime: Supabase SDK (pinned), project config, data layer, page shell -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/kg-config.js"></script>
+  <script src="js/kg-core.js"></script>
+  <script src="js/kg-shell.js"></script>
+  <style>
+    :focus-visible { outline: 3px solid #C86D8B; outline-offset: 2px; }
+    button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+    img { max-width: 100%; }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kate's Original Gadgets | Official Store</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <div id="kg-header"></div>
+<!-- MOBILE SCROLLABLE CATEGORY NAVIGATION -->
+
+
+            <!-- CATEGORY NAV MENU -->
+            <!-- CATEGORY NAV MENU WITH DROPDOWN -->
+<!-- CATEGORY NAV MENU WITH DROPDOWNS -->
+<!-- CATEGORY NAV MENU WITH DROPDOWNS -->
+
+            <!-- MOBILE SEARCH BAR -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <input type="text" oninput="handleSearch(this.value)" placeholder="Search gadgets..." 
+                        class="w-full pl-9 pr-4 py-2 bg-white border border-pinktheme-200 rounded-full text-xs text-pinktheme-800 focus:outline-none focus:border-pinktheme-400">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-pinktheme-500 text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="storefrontView">
+
+        
+        <!-- MAIN CONTENT SECTION (POWER MAC CENTER STYLE) -->
+<!-- ================= MAIN CONTENT ================= -->
+<!-- ================= APPLE-STYLE DASHBOARD HOMEPAGE ================= -->
+<main class="w-full bg-white space-y-3 pb-12">
+
+    <!-- HERO 1: iPhone Duo (Animated Loop Showcase) -->
+  <section class="relative bg-white overflow-hidden border-b border-gray-200/80 flex justify-center items-center pt-4 sm:pt-8 pb-0">
+    <div class="relative w-full max-w-[900px] mx-auto flex flex-col items-center justify-center">
+
+      <!-- Text & Action Buttons (Layered inside top video canvas) -->
+      <div class="z-10 absolute top-4 sm:top-8 left-0 right-0 text-center px-4 pointer-events-auto">
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-1 sm:mb-2">iPhone Duo</h2>
+        <p class="text-xl sm:text-2xl font-normal text-[#6e6e73] mb-4 sm:mb-5">Hello, hello.</p>
+
+        <!-- Persian Pink (#F77FBE) Action Buttons -->
+        <div class="flex items-center justify-center gap-3">
+          <a href="iphone-duo-learnmore.html" class="px-4 py-1.5 rounded-full bg-[#F77FBE] hover:bg-[#D65F9E] text-white text-sm font-normal transition shadow-sm">Learn more</a>
+          <a href="iphone-duo-buy.html" class="px-4 py-1.5 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-sm font-normal transition-colors">Buy</a>
+        </div>
+      </div>
+
+      <!-- Video Animation (No Mist + Flush Bottom Hand Cut) -->
+      <!-- Video Animation (Pure White Background Match + Flush Bottom Hand Cut) -->
+      <video muted playsinline poster="iphoneduo_banner.webp"
+        class="w-full h-auto object-contain scale-[1.06] sm:scale-[1.12] origin-bottom block contrast-[1.06] brightness-[1.02] pointer-events-none">
+        <source src="iphoneduo_animation.mp4" type="video/mp4">
+        <img src="iphoneduo_banner.webp" alt="iPhone Duo" class="w-full h-auto contrast-[1.06] brightness-[1.02]">
+      </video>
+    </div>
+  </section>
+    <!-- HERO 2: MacBook Pro (Dark Showcase) -->
+    <section class="relative bg-black text-white text-center pt-10 sm:pt-14 pb-4 overflow-hidden border-b border-gray-800 flex flex-col items-center justify-start">
+        <div class="relative w-full max-w-[1100px] mx-auto flex flex-col items-center justify-center">
+            
+            <!-- Bold Tagline & Action Buttons -->
+            <div class="z-10 text-center px-4 relative">
+                <h2 class="text-4xl sm:text-6xl font-bold text-white mb-4 sm:mb-6 tracking-tight">Pro further.</h2>
+                
+                <!-- Persian Pink (#F77FBE) Action Buttons -->
+                <div class="flex items-center justify-center gap-3">
+                    <a href="iphone18pro_learnmore.html" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium transition shadow-md">Learn more</a>
+                    <a href="iphone18pro_buy.html" class="inline-block px-7 py-1.5 rounded-full bg-[#F77FBE] hover:bg-[#D65F9E] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+          Buy
+        </a>
+                </div>
+            </div>
+
+            <!-- Video Animation -->
+            <div class="w-full flex justify-center items-center overflow-hidden -mt-4 sm:-mt-8">
+                <video muted playsinline class="w-full h-auto max-w-[980px] sm:max-w-[1100px] scale-105 sm:scale-115 transform origin-top object-contain pointer-events-none">
+                    <source src="iphone18_animation.mp4" type="video/mp4">
+                    <source src="iphone18_animation.mp4" type="video/mp4">
+                </video>
+            </div>
+
+        </div>
+    </section>
+    <!-- APPLE 2-COLUMN PROMO GRID -->
+    <section class="max-w-[1400px] mx-auto px-3 sm:px-4 pt-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            
+            <!-- Grid Card 1: iPhone 18 Pro (Dark) -->
+            
+
+        <!-- iPhone 17 Pro Image (Features Native  iPhone 17 PRO Graphic) -->
+        <div class="relative bg-black rounded-3xl overflow-hidden transition-transform duration-300 hover:scale-[1.01] flex flex-col justify-end items-center h-full min-h-[480px] sm:min-h-[520px]">
+      <!-- Full-Bleed Graphic Image (Fills Card Edge-to-Edge) -->
+      <img src="iphone17pro.jfif" alt="iPhone 17 Pro" class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none">
+
+      <!-- Overlay Action Buttons (Persian Pink #F77FBE) -->
+      <div class="relative z-10 pb-6 sm:pb-8 w-full flex items-center justify-center gap-3">
+        <a href="iphone17pro_learnmore.html" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CA8] text-white text-xs sm:text-sm font-medium transition shadow-lg">Learn more</a>
+        <a href="iphone17pro_buy.html" class="inline-block px-5 py-2 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium transition-colors bg-black/40 backdrop-blur-sm">Buy</a>
+      </div>
+    </div>
+            <!-- Grid Card 2: iPad mini (Light) -->
+          <div class="relative bg-[#A0A2A3] rounded-3xl overflow-hidden transition-transform duration-300 hover:scale-[1.01] flex flex-col justify-end items-center min-h-[480px] sm:min-h-[520px]">
+      <!-- Full-Bleed Graphic Image -->
+      <img src="iphone166.jfif" alt="iPhone 16" class="absolute inset-0 w-full h-full object-cover object-[center_85%] pointer-events-none">
+      
+      <!-- Overlay Action Buttons -->
+      <div class="relative z-10 pb-6 sm:pb-8 w-full flex items-center justify-center gap-3">
+        <a href="iphone16_learnmore.html" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CA8] text-white text-xs sm:text-sm font-medium transition shadow-lg">Learn more</a>
+        <a href="iphone16_buy.html" class="inline-block px-5 py-2 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium transition-colors bg-black/40 backdrop-blur-sm">Buy</a>
+      </div>
+    </div>
+
+            
+      <!-- iPhone 17 Card -->
+      <div class="bg-white rounded-3xl border border-gray-200/80 pt-5 pb-7 px-4 flex flex-col items-center justify-between text-center overflow-hidden shadow-xs transition-transform duration-300 hover:scale-[1.01]">
+        <div class="w-full max-w-[400px] flex-1 flex items-center justify-center">
+          <img 
+            src="iphone17_land.jpg" 
+            alt="iPhone 17 - Product of the Year" 
+            style="transform: scale(1.14);"
+            class="w-full h-auto object-contain transition-transform duration-300"
+          />
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="relative z-10 flex items-center justify-center gap-3 mt-3">
+          <a 
+            href="iphone17_learnmore.html" 
+            class="bg-[#f77fbe] hover:bg-[#e569ad] text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition"
+          >
+            Learn more
+          </a>
+          <a 
+            href="iphone17_buy.html" 
+            class="border border-[#f77fbe] text-[#f77fbe] hover:bg-[#f77fbe] hover:text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition"
+          >
+            Buy
+          </a>
+        </div>
+      </div>
+           <!-- PRODUCT GRID CARD: iPhone Air -->
+      <div class="bg-white rounded-3xl border border-gray-200/80 pt-6 pb-7 px-6 flex flex-col items-center justify-between text-center overflow-hidden shadow-xs transition-transform duration-300 hover:scale-[1.01]">
+        <!-- Center Artwork -->
+        <div class="w-full max-w-[440px] flex-1 flex items-center justify-center">
+          <img 
+            src="iphoneair_land4.jpg" 
+            alt="iPhone Air" 
+            style="transform: scale(1.22);"
+            class="w-full h-auto object-contain transition-transform duration-300 pointer-events-none"
+          />
+        </div>
+
+        <!-- Action Buttons -->
+        <!-- Action Buttons -->
+        <div class="relative z-10 flex items-center justify-center gap-4 mt-2">
+          <a
+            href="iphoneair_learnmore.html"
+            class="bg-[#F77FBE] hover:bg-[#e569ad] text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition"
+          >
+            Learn more
+          </a>
+          <a
+            href="iphoneair_buy.html"
+            class="border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition"
+          >
+            Buy
+          </a>
+        </div>
+      </div>
+    </section>
+
+   
+    
+
+</main>
+
+<!-- ================= FOOTER INFO SECTION ================= -->
+<!-- ================= PERSIAN PINK LOOP-STYLE FOOTER ================= -->
+<footer class="bg-[#F77FBE] text-white pt-16 pb-10 border-t border-white/20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Top 5-Column Layout -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 items-start">
+      
+      <!-- Column 1: Logo (kate.jpg) -->
+      <div class="lg:col-span-3 flex flex-col items-start">
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          <img 
+            src="kate.jpg" 
+            alt="Kate's Original Gadgets" 
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover shadow-lg border-2 border-white/50 group-hover:scale-105 transition-transform duration-200"
+          />
+        </a>
+      </div>
+
+      <!-- Column 2: Company -->
+      <div class="lg:col-span-2 space-y-3">
+        <h4 class="font-bold text-sm text-white tracking-tight">Company</h4>
+        <ul class="space-y-2.5 text-xs text-white/90 font-medium">
+          <li><a href="about.html" class="hover:text-white hover:underline transition">About us</a></li>
+          <li><a href="about.html#locations" class="hover:text-white hover:underline transition">Locations</a></li>
+          <li><a href="shop_all.html" class="hover:text-white hover:underline transition">Shop All</a></li>
+          <li><a href="support.html" class="hover:text-white hover:underline transition">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Legal -->
+      <div class="lg:col-span-2 space-y-3">
+        <h4 class="font-bold text-sm text-white tracking-tight">Legal</h4>
+        <ul class="space-y-2.5 text-xs text-white/90 font-medium">
+          <li><a href="support.html" class="hover:text-white hover:underline transition">Privacy Policy</a></li>
+          <li><a href="support.html" class="hover:text-white hover:underline transition">Warranty Policy</a></li>
+          <li><a href="support.html" class="hover:text-white hover:underline transition">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Follow us -->
+      <div class="lg:col-span-2 space-y-3">
+        <h4 class="font-bold text-sm text-white tracking-tight">Follow us</h4>
+        <ul class="space-y-2.5 text-xs text-white/90 font-medium">
+          <li>
+            <a href="https://m.me/katesoriginalgadgets" target="_blank" class="inline-flex items-center gap-2.5 hover:text-white transition">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+              <span>Facebook</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="inline-flex items-center gap-2.5 hover:text-white transition">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              <span>Instagram</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="inline-flex items-center gap-2.5 hover:text-white transition">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+              <span>TikTok</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 5: Subscribe to our newsletter -->
+      <div class="lg:col-span-3 space-y-3">
+        <h4 class="font-bold text-sm text-white tracking-tight">Subscribe to our newsletter</h4>
+        <form onsubmit="handleNewsletterSubmit(event)" class="relative max-w-xs">
+          <input 
+            type="email" 
+            id="newsletterEmail"
+            required 
+            placeholder="Email" 
+            class="w-full pl-4 pr-10 py-3 bg-white/15 border border-white/40 rounded-md text-xs text-white placeholder-white/80 focus:outline-none focus:border-white focus:bg-white/25 transition"
+          />
+          <button 
+            type="submit" 
+            title="Subscribe"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/90 hover:text-white p-1 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+          </button>
+        </form>
+        <p id="newsletterMsg" class="hidden text-[11px] font-semibold text-white">Thanks for subscribing!</p>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright Row -->
+    <div class="pt-6 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/90 font-medium">
+      <p>
+        &copy; 2026 Kate's Original Gadgets, All rights reserved. &nbsp;|&nbsp; 
+        <a href="shop_all.html" class="underline hover:text-white transition">Sitemap</a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+    <!-- 1. POWER MAC STYLE "SELECT STORE" MODAL -->
+    <div id="storeModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop transition-opacity duration-300 opacity-0">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-pinktheme-200 transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="storeModalContent">
+            
+            <!-- HEADER -->
+            <div class="bg-gradient-to-r from-pinktheme-200 via-pinktheme-100 to-pinktheme-200 p-6 text-pinktheme-800 relative border-b border-pinktheme-200 shrink-0">
+                <button onclick="closeStoreModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/60 hover:bg-white text-pinktheme-800 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-pinktheme-300 flex items-center justify-center text-pinktheme-800 font-bold text-lg shadow-sm border border-white">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-pinktheme-800">Select Store or Fulfillment</h3>
+                        <p class="text-xs text-pinktheme-700">Choose your preferred branch for store pickup or home delivery</p>
+                    </div>
+                </div>
+
+                
+                
+            </div>
+
+            <!-- SEARCH AND STORE LIST -->
+            <div class="p-6 flex-1 flex flex-col min-h-0 overflow-hidden bg-white space-y-4">
+                <div class="relative">
+                    <input type="text" oninput="filterStores(this.value)" placeholder="Search store location or branch name (e.g. Greenhills, SM Lanang, Megamall)..." 
+                        class="w-full pl-10 pr-4 py-2.5 bg-pinktheme-50 border border-pinktheme-200 rounded-xl text-xs text-pinktheme-800 placeholder-pinktheme-600/50 focus:outline-none focus:bg-white focus:border-pinktheme-400 shadow-sm">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-pinktheme-500 text-xs"></i>
+                </div>
+
+                <div id="storeListContainer" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                    <!-- Dynamically populated store list -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 5. WISHLIST DRAWER -->
+    <div id="wishlistDrawer" onclick="if(event.target===this)toggleWishlistModal()" class="fixed inset-0 z-50 hidden modal-backdrop transition-opacity duration-300 opacity-0">
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300" id="wishlistDrawerContent">
+            
+            <div class="p-5 border-b border-pinktheme-200 flex items-center justify-between bg-gradient-to-r from-pinktheme-200 via-pinktheme-100 to-pinktheme-200 text-pinktheme-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-pinktheme-600"></i>
+                    <h3 class="font-bold text-sm text-pinktheme-800">My Saved Wishlist</h3>
+                    <span id="wishlistDrawerCountBadge" class="bg-pinktheme-300 text-pinktheme-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-white">0 items</span>
+                </div>
+                <button onclick="toggleWishlistModal()" class="w-8 h-8 rounded-full bg-white/60 hover:bg-white text-pinktheme-800 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="wishlistItemList" class="flex-1 p-5 overflow-y-auto space-y-3 bg-white">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="p-5 border-t border-pinktheme-200 bg-pinktheme-50 space-y-3">
+                <button onclick="addAllWishlistToCart()" class="w-full py-3.5 bg-pinktheme-700 hover:bg-pinktheme-800 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>Add All Items to Cart</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. QUICK VIEW MODAL -->
+    <div id="quickViewModal" onclick="if(event.target===this)closeQuickView()" role="dialog" aria-modal="true" aria-labelledby="qvTitle" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 overflow-y-auto modal-backdrop transition-opacity duration-300 opacity-0">
+        <div class="bg-white w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl border border-pinktheme-200 transform scale-95 transition-transform duration-300 relative">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-pinktheme-100 hover:bg-pinktheme-200 text-pinktheme-800 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-2" id="quickViewContent">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINERS -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    
+
+<script>
+        /* Kate's Original Gadgets - storefront script.
+           Data (catalog, cart, wishlist, accounts, orders) comes from js/kg-core.js so that
+           every page shares one implementation. */
+        let STORES = [];   // loaded from Supabase (branches table) once KG.ready() resolves
+        const esc = KG.util.esc;
+        let PRODUCTS = [];
+
+        const CATEGORIES = [
+            { id: 'all', label: 'All Products' },
+            { id: 'smartphones', label: 'Smartphones' },
+            { id: 'smartwatches', label: 'Smartwatches' },
+            { id: 'audio', label: 'Earphones & Audio' },
+            { id: 'tablets', label: 'Tablets' },
+            { id: 'accessories', label: 'Accessories' }
+        ];
+
+        let selectedStore = { id: '', name: 'Select a store', region: '', address: '', hours: '', phone: '', isDelivery: false, pickupTime: '' };
+        let selectedRegionFilter = 'All';
+        let storeSearchQuery = '';
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let currentSort = 'featured';
+        let currentCondition = 'all';   // 'all' | 'new' | 'preowned' | an exact grade
+        let qvProductId = null;
+        let qvQty = 1;
+
+        function showToast(message, type = 'info') { KG.ui.toast(message, type); }
+        function loadProducts() { PRODUCTS = KG.catalog.published(); }
+        function findProduct(id) { return PRODUCTS.find(p => String(p.id) === String(id)); }
+        function saveStore() { try { localStorage.setItem('kate_selected_store', selectedStore.id); } catch (e) {} }
+        function renderAll() {
+            loadProducts();
+            updateWishlistUI();
+            renderConditionButtons();
+            renderProducts();
+        }
+
+        function updateStoreHeaderUI() {
+            const headerLabel = document.getElementById('selectedStoreHeaderLabel');
+            const headerLabelMobile = document.getElementById('selectedStoreHeaderLabelMobile');
+            const heroPill = document.getElementById('heroStorePillLabel');
+            const cartFulfillmentLabel = document.getElementById('cartFulfillmentLabel');
+
+            const displayName = selectedStore.isDelivery ? 'Home Delivery' : selectedStore.name.replace("Kate's ", "");
+
+            if (headerLabel) headerLabel.innerText = displayName;
+            if (headerLabelMobile) headerLabelMobile.innerText = displayName.split(' ')[0];
+            if (heroPill) heroPill.innerText = selectedStore.name;
+            if (cartFulfillmentLabel) cartFulfillmentLabel.innerText = selectedStore.isDelivery ? 'Fulfillment: Home Delivery' : `Pickup: ${selectedStore.name}`;
+        }
+
+        function renderCategoryButtons() {
+            const container = document.getElementById('categoryContainer');
+            if (!container) return;
+            container.innerHTML = CATEGORIES.map(cat => `
+                <button onclick="filterCategory('${cat.id}')" 
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${currentCategory === cat.id ? 'bg-pinktheme-700 text-white shadow-sm' : 'bg-white hover:bg-pinktheme-200 text-pinktheme-800 border border-pinktheme-200'}">
+                    ${cat.label}
+                </button>
+            `).join('');
+        }
+
+        function renderProducts() {
+            let list = [...PRODUCTS];
+
+            if (currentCategory !== 'all') list = list.filter(p => p.category === currentCategory);
+            if (currentCondition === 'new' || currentCondition === 'preowned') list = list.filter(p => KG.conditionKind(p.condition) === currentCondition);
+            else if (currentCondition !== 'all') list = list.filter(p => p.condition === currentCondition);
+            if (searchQuery) list = list.filter(p => p.name.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery));
+
+            if (currentSort === 'price-low') list.sort((a,b) => a.price - b.price);
+            else if (currentSort === 'price-high') list.sort((a,b) => b.price - a.price);
+            else if (currentSort === 'rating') list.sort((a,b) => b.rating - a.rating);
+
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyCatalogState');
+            if (!grid) return;
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-xs font-bold text-pinktheme-700">No products match your search.
+                    <button onclick="resetFilters()" class="ml-1 underline">Clear filters</button></div>`;
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+            grid.innerHTML = list.map(p => {
+                const soldOut = p.stock <= 0;
+                const low = !soldOut && p.stock <= p.lowAt;
+                return `
+                <div onclick="openQuickView(${p.id})" class="bg-white rounded-3xl border border-pinktheme-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-pinktheme-300 transition duration-300 flex flex-col group cursor-pointer" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openQuickView(${p.id})" aria-label="View details for ${esc(p.name)}">
+                    <div class="relative aspect-square bg-pinktheme-50 overflow-hidden">
+                        <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute bottom-3 left-3">${KG.ui.conditionPill(p.condition)}</span>
+                        ${soldOut ? '<span class="absolute top-3 left-3 bg-pinktheme-900 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">SOLD OUT</span>'
+                            : low ? `<span class="absolute top-3 left-3 bg-amber-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">ONLY ${p.stock} LEFT</span>` : ''}
+                        <button data-customer-only onclick="event.stopPropagation(); toggleWishlist(${p.id})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-pinktheme-700 flex items-center justify-center shadow-sm hover:text-pinktheme-500 transition" aria-label="Toggle wishlist">
+                            <i class="${KG.wishlist.has(p.id) ? 'fa-solid fa-heart text-pinktheme-500' : 'fa-regular fa-heart'}"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400 text-[11px] mb-1">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="font-bold text-pinktheme-800 ml-1">${p.rating}</span>
+                                <span class="text-pinktheme-600/60">(${p.reviewsCount})</span>
+                            </div>
+                            <h3 class="font-extrabold text-pinktheme-800 text-xs sm:text-sm leading-snug group-hover:text-pinktheme-600 transition">${esc(p.name)}</h3>
+                            <p class="text-[11px] text-pinktheme-700 mt-1"><span class="font-bold">Condition:</span> ${esc(p.condition)}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-pinktheme-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] text-pinktheme-600/40 line-through">${p.originalPrice ? '₱' + p.originalPrice.toLocaleString() : ''}</span>
+                                <span class="text-sm font-black text-pinktheme-800 block">₱${p.price.toLocaleString('en-US', {minimumFractionDigits: 2})}</span>
+                            </div>
+                            <button data-customer-only onclick="event.stopPropagation(); addToCart(${p.id})" ${soldOut ? 'disabled' : ''} class="px-3.5 py-2 ${soldOut ? 'bg-gray-300 cursor-not-allowed' : 'bg-pinktheme-700 hover:bg-pinktheme-800'} text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-sm">
+                                <i class="fa-solid fa-cart-plus"></i> ${soldOut ? 'Sold out' : 'Add'}
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openStoreModal() {
+            renderStoreRegionFilters();
+            renderStoreList();
+            const modal = document.getElementById('storeModal');
+            const content = document.getElementById('storeModalContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeStoreModal() {
+            const modal = document.getElementById('storeModal');
+            const content = document.getElementById('storeModalContent');
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function renderStoreRegionFilters() {
+            const regions = ['All', 'Metro Manila', 'Mindanao', 'Visayas', 'Delivery'];
+            const container = document.getElementById('storeRegionContainer');
+            if (!container) return;
+
+            container.innerHTML = regions.map(r => `
+                <button onclick="setStoreRegionFilter('${r}')" 
+                    class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition ${selectedRegionFilter === r ? 'bg-pinktheme-700 text-white shadow-sm' : 'bg-white text-pinktheme-800 border border-pinktheme-200 hover:bg-pinktheme-100'}">
+                    ${r}
+                </button>
+            `).join('');
+        }
+
+        function setStoreRegionFilter(region) {
+            selectedRegionFilter = region;
+            renderStoreRegionFilters();
+            renderStoreList();
+        }
+
+        function filterStores(query) {
+            storeSearchQuery = query.trim().toLowerCase();
+            renderStoreList();
+        }
+
+        function renderStoreList() {
+            const container = document.getElementById('storeListContainer');
+            if (!container) return;
+
+            let filtered = [...STORES];
+
+            if (selectedRegionFilter === 'Delivery') {
+                filtered = filtered.filter(s => s.isDelivery);
+            } else if (selectedRegionFilter !== 'All') {
+                filtered = filtered.filter(s => s.region === selectedRegionFilter);
+            }
+
+            if (storeSearchQuery) {
+                filtered = filtered.filter(s => 
+                    s.name.toLowerCase().includes(storeSearchQuery) || 
+                    s.address.toLowerCase().includes(storeSearchQuery) ||
+                    s.region.toLowerCase().includes(storeSearchQuery)
+                );
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-pinktheme-700/70">
+                        <i class="fa-solid fa-store-slash text-2xl text-pinktheme-400 mb-2"></i>
+                        <p class="text-xs font-bold">No store locations found matching "${storeSearchQuery}"</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(store => {
+                const isSelected = selectedStore.id === store.id;
+                return `
+                    <div class="p-4 rounded-2xl border transition duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isSelected ? 'bg-pinktheme-100/90 border-pinktheme-500 shadow-sm' : 'bg-pinktheme-50/50 border-pinktheme-200 hover:bg-pinktheme-100/50'}">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-pinktheme-300 text-pinktheme-800 text-[10px] font-black uppercase tracking-wider">${store.badge}</span>
+                                <h4 class="text-xs font-extrabold text-pinktheme-800">${store.name}</h4>
+                            </div>
+                            <p class="text-xs text-pinktheme-700/80 font-medium"><i class="fa-solid fa-location-dot text-pinktheme-500 mr-1"></i> ${store.address}</p>
+                            <div class="flex flex-wrap items-center gap-3 text-[11px] text-pinktheme-600/90 pt-1">
+                                <span><i class="fa-regular fa-clock mr-1"></i> ${store.hours}</span>
+                                <span><i class="fa-solid fa-phone mr-1"></i> ${store.phone}</span>
+                            </div>
+                        </div>
+
+                        <div class="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-pinktheme-200">
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-check"></i> ${store.pickupTime}
+                            </span>
+                            <button onclick="selectStoreBranch('${store.id}')" 
+                                class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm ${isSelected ? 'bg-emerald-600 text-white' : 'bg-pinktheme-700 text-white hover:bg-pinktheme-800'}">
+                                ${isSelected ? '<i class="fa-solid fa-check"></i> Selected Store' : 'Select This Store'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectStoreBranch(storeId) {
+            const store = STORES.find(s => s.id === storeId);
+            if (!store) return;
+
+            selectedStore = store;
+            saveStore();
+            updateStoreHeaderUI();
+            closeStoreModal();
+
+            showToast(store.isDelivery ? 'Set fulfillment to Home Delivery!' : `Selected ${store.name} for Store Pickup!`, 'success');
+        }
+
+        function closeAnnouncement() {
+            const bar = document.getElementById('announcementBar');
+            if (bar) bar.style.display = 'none';
+        }
+
+        function filterCategory(catId) {
+            currentCategory = catId;
+            renderCategoryButtons();
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderProducts();
+        }
+
+        function handleSortChange(val) {
+            currentSort = val;
+            renderProducts();
+        }
+
+        function filterCondition(c) {
+            currentCondition = c;
+            renderConditionButtons();
+            renderProducts();
+        }
+
+        function renderConditionButtons() {
+            const box = document.getElementById('conditionContainer');
+            if (!box) return;
+            const n = f => PRODUCTS.filter(f).length;
+            const opts = [['all', 'All conditions', PRODUCTS.length],
+                          ['new', 'Brand New', n(p => KG.conditionKind(p.condition) === 'new')],
+                          ['preowned', 'Pre-Owned (all grades)', n(p => KG.conditionKind(p.condition) === 'preowned')]];
+            KG.CONDITIONS.filter(c => KG.conditionKind(c) === 'preowned').forEach(c => opts.push([c, c, n(p => p.condition === c)]));
+            if (!opts.some(o => o[0] === currentCondition && (o[2] > 0 || o[0] === 'all'))) currentCondition = 'all';
+            box.innerHTML = opts.filter(o => o[0] === 'all' || o[2] > 0).map(([id, label, count]) => `
+                <button onclick="filterCondition('${id}')" aria-pressed="${currentCondition === id}"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${currentCondition === id ? 'bg-pinktheme-700 text-white shadow-sm' : 'bg-white hover:bg-pinktheme-200 text-pinktheme-800 border border-pinktheme-200'}">
+                    ${esc(label)} <span class="opacity-70">(${count})</span>
+                </button>`).join('');
+        }
+
+        function resetFilters() {
+            currentCondition = 'all';
+            currentCategory = 'all';
+            searchQuery = '';
+            const searchEl = document.getElementById('searchInput');
+            if (searchEl) searchEl.value = '';
+            renderCategoryButtons();
+            renderProducts();
+        }
+
+        /* ---------- drawers ---------- */
+        function setDrawer(drawerId, contentId, open) {
+            const drawer = document.getElementById(drawerId);
+            const content = document.getElementById(contentId);
+            if (!drawer || !content) return;
+            if (open) {
+                drawer.classList.remove('hidden');
+                setTimeout(() => { drawer.classList.remove('opacity-0'); content.classList.remove('translate-x-full'); }, 10);
+            } else {
+                drawer.classList.add('opacity-0');
+                content.classList.add('translate-x-full');
+                setTimeout(() => drawer.classList.add('hidden'), 300);
+            }
+        }
+        const drawerOpen = id => { const d = document.getElementById(id); return d && !d.classList.contains('hidden'); };
+        /* The cart slide-over and the sign-in popup are shared by every page (js/kg-shell.js). */
+        function addToCart(id, qty = 1) {
+            const r = KG.cart.add(id, qty);
+            if (!r.ok) { showToast(r.error, 'error'); return false; }
+            showToast(`Added ${r.product.name} to your cart (${r.qty} in cart)`, 'success');
+            KG.ui.openCart();   // open (never toggle) so a 2nd add can't close it
+            return true;
+        }
+
+        /* ---------- wishlist ---------- */
+        function toggleWishlist(id) {
+            const r = KG.wishlist.toggle(id);
+            showToast(r.added ? 'Added item to wishlist!' : 'Removed item from wishlist', r.added ? 'success' : 'info');
+        }
+        function updateWishlistUI() {
+            const ids = KG.wishlist.ids();
+            const items = PRODUCTS.filter(p => ids.includes(p.id));
+            const badge = document.getElementById('wishlistBadge');
+            const drawerBadge = document.getElementById('wishlistDrawerCountBadge');
+            if (badge) { badge.textContent = items.length; badge.classList.toggle('hidden', items.length === 0); }
+            if (drawerBadge) drawerBadge.textContent = `${items.length} item${items.length !== 1 ? 's' : ''}`;
+            const container = document.getElementById('wishlistItemList');
+            if (!container) return;
+            if (!items.length) {
+                container.innerHTML = `<div class="text-center py-12"><i class="fa-regular fa-heart text-3xl text-pinktheme-400 mb-2"></i><p class="text-xs font-bold text-pinktheme-800">Your wishlist is empty</p></div>`;
+                return;
+            }
+            container.innerHTML = items.map(item => `
+                <div class="flex gap-3 p-3 bg-pinktheme-50 rounded-2xl border border-pinktheme-200 items-center">
+                    <img src="${esc(item.image)}" alt="${esc(item.name)}" class="w-12 h-12 object-cover rounded-xl bg-white">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-bold text-pinktheme-800 truncate">${esc(item.name)}</h4>
+                        <div class="my-0.5">${KG.ui.conditionLabel(item.condition)}</div>
+                        <p class="text-xs font-black text-pinktheme-800">₱${item.price.toLocaleString('en-US', {minimumFractionDigits: 2})}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="addToCart(${item.id})" ${item.stock <= 0 ? 'disabled' : ''} class="px-2.5 py-1.5 ${item.stock <= 0 ? 'bg-gray-300' : 'bg-pinktheme-700 hover:bg-pinktheme-800'} text-white rounded-xl text-[10px] font-bold transition"><i class="fa-solid fa-cart-plus"></i> ${item.stock <= 0 ? 'Sold out' : 'Add'}</button>
+                        <button onclick="toggleWishlist(${item.id})" class="p-1.5 text-pinktheme-600 hover:text-red-500 transition" aria-label="Remove from wishlist"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </div>
+                </div>`).join('');
+        }
+        function addAllWishlistToCart() {
+            const ids = KG.wishlist.ids();
+            if (!ids.length) return showToast('Wishlist is empty!', 'info');
+            let added = 0, failed = 0;
+            ids.forEach(id => { KG.cart.add(id, 1).ok ? added++ : failed++; });
+            if (added) showToast(`Added ${added} wishlist item(s) to cart!` + (failed ? ` ${failed} could not be added (sold out / stock limit).` : ''), failed ? 'info' : 'success');
+            else showToast('None of those items could be added (sold out or stock limit).', 'error');
+        }
+
+        /* ---------- product details modal ---------- */
+        function parseSpecs(text) {
+            return String(text || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+                const i = l.indexOf(':');
+                return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l];
+            });
+        }
+        function renderQuickView() {
+            const p = findProduct(qvProductId);
+            const content = document.getElementById('quickViewContent');
+            if (!p || !content) return;
+            const soldOut = p.stock <= 0;
+            const inCart = (KG.cart.detailed().lines.find(l => l.id === p.id) || {}).qty || 0;
+            const maxAdd = Math.max(0, p.stock - inCart);
+            if (qvQty > maxAdd) qvQty = Math.max(1, maxAdd);
+            const specs = parseSpecs(p.specs);
+            content.innerHTML = `
+                <div class="bg-pinktheme-50 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-pinktheme-200">
+                    <img src="${esc(p.image)}" alt="${esc(p.name)}" class="max-h-64 w-full object-contain rounded-2xl">
+                </div>
+                <div class="p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        ${p.badge ? `<span class="${esc(p.badgeColor || 'bg-pinktheme-600')} bg-pinktheme-600 text-white text-[9px] font-extrabold px-2.5 py-1 rounded-full uppercase shadow-sm">${esc(p.badge)}</span>` : ''}
+                        <h3 id="qvTitle" class="text-lg font-extrabold text-pinktheme-800 mt-2 pr-8">${esc(p.name)}</h3>
+                        <div class="flex items-center gap-1 text-amber-400 text-xs my-1">
+                            <i class="fa-solid fa-star"></i><span class="font-bold text-pinktheme-800 ml-1">${p.rating}</span>
+                            <span class="text-pinktheme-600/60">(${p.reviewsCount} reviews)</span>
+                        </div>
+                        <div class="mt-2 p-3 rounded-xl border ${KG.conditionKind(p.condition) === 'new' ? 'bg-emerald-50 border-emerald-200' : 'bg-pinktheme-50 border-pinktheme-200'}">
+                            <div class="text-[10px] font-black uppercase tracking-wider text-pinktheme-600 mb-1">Condition</div>
+                            <div class="flex flex-wrap items-center gap-1">${KG.ui.conditionLabel(p.condition)}</div>
+                            <p class="text-xs text-pinktheme-800 mt-1">${esc(KG.conditionDesc(p.condition))}</p>
+                        </div>
+                        <p class="text-xs text-pinktheme-700/80 leading-relaxed mt-2">${esc(p.description)}</p>
+                        ${specs.length ? `<div class="mt-3"><h4 class="text-[10px] font-black uppercase tracking-wider text-pinktheme-600 mb-1">Specifications</h4>
+                            <dl class="text-xs divide-y divide-pinktheme-100 border border-pinktheme-100 rounded-xl overflow-hidden">${specs.map(([k, v]) => `<div class="flex justify-between gap-3 px-3 py-1.5 bg-white">${k ? `<dt class="text-pinktheme-600">${esc(k)}</dt>` : ''}<dd class="font-bold text-pinktheme-800 text-right">${esc(v)}</dd></div>`).join('')}</dl></div>` : ''}
+                        <div class="mt-3 text-xs font-bold ${soldOut ? 'text-red-600' : p.stock <= p.lowAt ? 'text-amber-600' : 'text-emerald-700'}">
+                            <i class="fa-solid ${soldOut ? 'fa-ban' : 'fa-circle-check'} mr-1"></i>${soldOut ? 'Sold out' : p.stock <= p.lowAt ? `Only ${p.stock} left in stock` : `${p.stock} in stock`}${inCart ? ` · ${inCart} in your cart` : ''}
+                        </div>
+                        <div onclick="closeQuickView(); openStoreModal();" class="mt-3 p-2.5 bg-pinktheme-50 border border-pinktheme-200 rounded-xl flex items-center justify-between cursor-pointer hover:bg-pinktheme-100 transition">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-store text-pinktheme-600 text-xs"></i>
+                                <div><span class="block text-[10px] font-bold text-pinktheme-600 uppercase">Fulfillment</span>
+                                <span class="text-xs font-extrabold text-pinktheme-800">${selectedStore.isDelivery ? 'Home Delivery' : 'Pickup: ' + esc(selectedStore.name)}</span></div></div>
+                            <span class="text-[10px] font-bold text-pinktheme-700 underline">Change</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="mb-3">
+                            <span class="text-xs text-pinktheme-600/50 line-through">${p.originalPrice ? '₱' + p.originalPrice.toLocaleString() : ''}</span>
+                            <span class="text-xl font-black text-pinktheme-800 block">₱${p.price.toLocaleString('en-US', {minimumFractionDigits: 2})}</span>
+                        </div>
+                        <div data-customer-only class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold text-pinktheme-800">Quantity</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="qvChange(-1)" ${soldOut || qvQty <= 1 ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-pinktheme-200 bg-white font-bold text-pinktheme-800 disabled:opacity-40" aria-label="Decrease quantity">−</button>
+                                <span id="qvQty" class="w-8 text-center text-sm font-black text-pinktheme-900">${soldOut || maxAdd === 0 ? 0 : qvQty}</span>
+                                <button onclick="qvChange(1)" ${soldOut || qvQty >= maxAdd ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-pinktheme-200 bg-white font-bold text-pinktheme-800 disabled:opacity-40" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                        <div data-customer-only class="flex gap-2">
+                            <button onclick="qvAdd()" ${maxAdd === 0 ? 'disabled' : ''} class="flex-1 py-3 ${maxAdd === 0 ? 'bg-gray-300 cursor-not-allowed' : 'bg-pinktheme-700 hover:bg-pinktheme-800'} text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> ${soldOut ? 'Sold out' : maxAdd === 0 ? 'Max quantity in cart' : 'Add to Cart'}
+                            </button>
+                            <button onclick="toggleWishlist(${p.id}); renderQuickView();" class="p-3 bg-pinktheme-100 text-pinktheme-700 hover:bg-pinktheme-200 rounded-xl transition" aria-label="Toggle wishlist">
+                                <i class="${KG.wishlist.has(p.id) ? 'fa-solid fa-heart text-pinktheme-500' : 'fa-regular fa-heart'}"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+        function qvChange(d) { qvQty = Math.max(1, qvQty + d); renderQuickView(); }
+        function qvAdd() {
+            if (addToCart(qvProductId, qvQty)) { closeQuickView(); }
+            else renderQuickView();
+        }
+        function openQuickView(id) {
+            const p = findProduct(id);
+            if (!p) return;
+            qvProductId = p.id; qvQty = 1;
+            const modal = document.getElementById('quickViewModal');
+            if (!modal) return;
+            renderQuickView();
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                const inner = modal.querySelector('div');
+                if (inner) inner.classList.remove('scale-95');
+            }, 10);
+        }
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('opacity-0');
+            const inner = modal.querySelector('div');
+            if (inner) inner.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            closeQuickView(); closeStoreModal();
+            if (drawerOpen('wishlistDrawer')) toggleWishlistModal();
+        });
+
+        /* ---------- start-up ---------- */
+        window.addEventListener('kg:change', renderAll);
+        window.onload = async function () {
+            await KG.ready();
+            STORES = KG.STORES;
+            selectedStore = STORES.find(s => s.id === 'greenhills') || STORES.find(s => !s.isDelivery) || selectedStore;
+            const savedStoreId = localStorage.getItem('kate_selected_store');
+            const found = savedStoreId && STORES.find(s => s.id === savedStoreId);
+            if (found) selectedStore = found;
+
+            updateStoreHeaderUI();
+            renderCategoryButtons();
+            renderAll();
+            renderHeroCarousel();
+            startHeroAutoSlide();
+
+            const q = new URLSearchParams(location.search);
+            const deepProduct = q.get('product');   // e.g. from the search box: index.html?product=3
+            if (deepProduct && KG.catalog.get(deepProduct)) {
+                openQuickView(/^\d+$/.test(deepProduct) ? Number(deepProduct) : deepProduct);
+                q.delete('product'); const qs = q.toString();
+                history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+            }
+        };
+
+        const HERO_SLIDES = [
+    {
+        type: 'image_banner',
+        image: 'iphone18pro_banner.webp',
+        ctaLink: '#catalog',
+        bgClass: 'bg-[#F5F5F7]'
+    },
+    {
+        type: 'image_banner',
+        image: 'iphoneduo_banner.webp',
+        ctaLink: '#catalog',
+        groundBottom: true,
+        bgClass: 'bg-[#F5F5F7]'
+    }
+];
+
+let currentHeroSlide = 0;
+let heroAutoSlide = null;
+
+function renderHeroCarousel() {
+    const container = document.getElementById("heroSlider");
+    const dots = document.getElementById("heroDots");
+
+    if (!container || !dots) return;
+
+    // 1. Initial build of slides if missing
+    const slideNodes = container.querySelectorAll('.hero-slide');
+    if (slideNodes.length !== HERO_SLIDES.length) {
+        container.innerHTML = HERO_SLIDES.map((slide) => {
+            const alignClass = slide.groundBottom ? 'items-end' : 'items-center';
+            const objectClass = slide.groundBottom ? 'object-bottom' : 'object-center';
+
+            return `
+                <div class="hero-slide absolute inset-0 w-full h-full transition-all duration-700 ease-in-out flex ${alignClass} justify-center">
+                    <a href="${slide.ctaLink || '#catalog'}" class="w-full h-full flex ${alignClass} justify-center">
+                        <img src="${slide.image}" alt="Hero Banner" class="w-full h-full object-contain ${objectClass} max-h-[480px]"/>
+                    </a>
+                </div>
+            `;
+        }).join('');
+
+        dots.innerHTML = HERO_SLIDES.map((_, index) => `
+            <button onclick="setHeroSlide(${index})" class="hero-dot h-2.5 rounded-full transition-all duration-500 w-2.5 bg-gray-300 hover:bg-gray-400" aria-label="Go to slide ${index + 1}"></button>
+        `).join('');
+    }
+
+    // 2. Apply background colors and slide positions inside the hero card
+    const updatedSlideNodes = container.querySelectorAll('.hero-slide');
+    updatedSlideNodes.forEach((node, index) => {
+        const slide = HERO_SLIDES[index];
+        const bg = slide.bgClass || 'bg-[#F5F5F7]';
+        const alignClass = slide.groundBottom ? 'items-end' : 'items-center';
+
+        node.className = `hero-slide absolute inset-0 w-full h-full transition-all duration-700 ease-in-out flex ${alignClass} justify-center ${bg}`;
+
+        if (index === currentHeroSlide) {
+            node.classList.add('translate-x-0', 'opacity-100', 'z-10');
+        } else if (index < currentHeroSlide) {
+            node.classList.add('-translate-x-full', 'opacity-0', 'z-0', 'pointer-events-none');
+        } else {
+            node.classList.add('translate-x-full', 'opacity-0', 'z-0', 'pointer-events-none');
+        }
+    });
+
+    // 3. Style indicator dots according to active slide contrast
+    const activeSlide = HERO_SLIDES[currentHeroSlide];
+    const isDark = activeSlide.bgClass === 'bg-black';
+
+    const dotNodes = dots.querySelectorAll('.hero-dot');
+    dotNodes.forEach((dot, index) => {
+        if (index === currentHeroSlide) {
+            dot.className = `hero-dot h-2.5 rounded-full transition-all duration-500 w-7 ${isDark ? 'bg-white' : 'bg-gray-800'}`;
+        } else {
+            dot.className = `hero-dot h-2.5 rounded-full transition-all duration-500 w-2.5 ${isDark ? 'bg-gray-600 hover:bg-gray-400' : 'bg-gray-300 hover:bg-gray-400'}`;
+        }
+    });
+}
+
+function nextHeroSlide() {
+    currentHeroSlide = (currentHeroSlide + 1) % HERO_SLIDES.length;
+    renderHeroCarousel();
+}
+
+function setHeroSlide(index) {
+    currentHeroSlide = index;
+    renderHeroCarousel();
+    startHeroAutoSlide();
+}
+
+function startHeroAutoSlide() {
+    if (heroAutoSlide) clearInterval(heroAutoSlide);
+    heroAutoSlide = setInterval(nextHeroSlide, 4000);
+}
+
+// Make globally accessible for dot clicks
+window.setHeroSlide = setHeroSlide;
+    </script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroVideos = document.querySelectorAll('video');
+
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          // Play video when at least 30% visible on screen
+          video.play().catch(() => {});
+        } else {
+          // Pause video when scrolled out of view
+          video.pause();
+        }
+      });
+    }, { threshold: 0.3 }); // Triggers when 30% of the video is in viewport
+
+    heroVideos.forEach(video => videoObserver.observe(video));
+  });
+</script>
+</body>
+</html>

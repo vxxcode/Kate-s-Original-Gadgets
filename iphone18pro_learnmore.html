@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="stylesheet" href="css/kg-shell.css">
+  <!-- Shared runtime: Supabase SDK (pinned), project config, data layer, page shell -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/kg-config.js"></script>
+  <script src="js/kg-core.js"></script>
+  <script src="js/kg-shell.js"></script>
+  <style>
+    :focus-visible { outline: 3px solid #C86D8B; outline-offset: 2px; }
+    button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+    img { max-width: 100%; }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone 18 Pro | Learn More | Kate's Original Gadgets</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+
+    /* Apple-Style Scroll Reveal */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.985);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <div id="kg-header"></div>
+
+  <!-- Hero Video Section -->
+  <!-- Full-Stage Apple-Style Hero Video Section -->
+  <!-- Hero Video Section (Uniform with iPhone Duo Layout) -->
+  <!-- Full-Width Hero Video with Bottom-Left Title -->
+  <section class="relative bg-black text-white h-[calc(100vh-56px)] min-h-[540px] w-full overflow-hidden flex items-center justify-center">
+    
+    <!-- Full-Width Seamless Video (Plays Once, No Box Edges) -->
+    <div class="w-full max-w-[1440px] h-full flex items-center justify-center">
+      <video 
+        autoplay 
+        muted 
+        playsinline 
+        poster="iphone18pro_banner.webp"
+        style="-webkit-mask-image: radial-gradient(ellipse 82% 80% at center, black 52%, transparent 96%); mask-image: radial-gradient(ellipse 82% 80% at center, black 52%, transparent 96%);"
+        class="w-full h-full max-h-[82vh] object-contain brightness-[0.92] contrast-[1.12] mix-blend-lighten pointer-events-none select-none"
+      >
+        <source src="iphone18_vidd.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Bottom-Left Title & Tagline (No Buy Button) -->
+    <div class="absolute bottom-10 sm:bottom-14 left-0 right-0 z-10 pointer-events-none">
+      <div class="max-w-[1280px] mx-auto px-6 sm:px-12 text-left">
+        <p class="text-lg sm:text-2xl font-semibold tracking-tight text-white/90 mb-1">
+          iPhone 18 Pro
+        </p>
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-none">
+          Pro further.
+        </h1>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Section 2: "Most wanted." Editorial Text Section -->
+  
+
+  <!-- Section 3: Standalone iPhone 18 Pro Video Showcase -->
+  <!-- Section 3: Standalone iPhone 18 Pro Hardware Image Showcase -->
+  <!-- Section 2: Apple-Style "Most wanted." Upgrade Section (No "Compare with") -->
+  <section class="relative bg-black text-white pt-24 sm:pt-32 pb-0 px-6 overflow-hidden">
+    <div class="max-w-[820px] mx-auto text-center">
+      
+      <!-- Eyebrow & Main Headline -->
+      <p class="text-base sm:text-xl font-semibold tracking-tight text-neutral-400 mb-3">
+        The ultimate upgrade
+      </p>
+      <h2 class="text-5xl sm:text-7xl font-bold tracking-tight text-white mb-8">
+        Most wanted.
+      </h2>
+
+      <!-- Feature Copy -->
+      <p class="text-base sm:text-xl leading-relaxed text-neutral-400 font-medium max-w-[760px] mx-auto">
+        iPhone 18 Pro is <span class="text-white font-semibold">purpose-built for unprecedented performance</span>. Get up to 6 more hours of video playback on iPhone 18 Pro Max compared with iPhone 17 Pro Max. Faster wired charging. Vapor-cooled A20 Pro chip to <span class="text-white font-semibold">handle even the most intensive AI workloads</span>. New 48MP Fusion Main camera with variable aperture for better-quality low-light photos and video and greater depth of field. All in a durable unibody with Ceramic Shield front and back — everything a pro wants.
+      </p>
+
+      <!-- Centered Subtle Divider (Matches Apple Width) -->
+      <div class="w-full max-w-[760px] mx-auto h-px bg-neutral-800/90 my-14 sm:my-16"></div>
+
+      <!-- 3-Column Performance Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 max-w-[740px] mx-auto mb-16 sm:mb-20">
+        <div>
+          <p class="text-xs sm:text-sm text-neutral-400 font-medium mb-1.5">Up to</p>
+          <p class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-1.5">22 more hours</p>
+          <p class="text-xs text-neutral-500 leading-snug">video playback on<br>iPhone 18 Pro Max</p>
+        </div>
+
+        <div>
+          <p class="text-xs sm:text-sm text-neutral-400 font-medium mb-1.5">Up to</p>
+          <p class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-1.5">50% faster</p>
+          <p class="text-xs text-neutral-500">6-core CPU</p>
+        </div>
+
+        <div>
+          <p class="text-xs sm:text-sm text-neutral-400 font-medium mb-1.5">Up to</p>
+          <p class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-1.5">2.1x faster</p>
+          <p class="text-xs text-neutral-500">7-core GPU</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom-Anchored iPhone 18 Pro Camera Image -->
+    <div class="w-full max-w-[820px] mx-auto flex justify-center items-end">
+      <img 
+        id="upgradeHardwareImage"
+        src="iphone18pro_learnmore.jpg" 
+        alt="iPhone 18 Pro Camera System"
+        class="w-full max-w-[540px] sm:max-w-[580px] h-auto object-contain mix-blend-lighten brightness-[0.98] contrast-[1.05] translate-y-10 opacity-0 transition-all duration-1000 ease-out pointer-events-none select-none"
+      />
+    </div>
+  </section>
+
+  <!-- Smooth Scroll-Rise Animation -->
+  <script>
+    const hardwareImg = document.getElementById("upgradeHardwareImage");
+    if (hardwareImg) {
+      const imgObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            hardwareImg.classList.remove("translate-y-10", "opacity-0");
+            hardwareImg.classList.add("translate-y-0", "opacity-100");
+            imgObserver.unobserve(hardwareImg);
+          }
+        });
+      }, { threshold: 0.2 });
+      imgObserver.observe(hardwareImg);
+    }
+  </script>
+
+  <!-- Section 3: Apple-Style Bento Feature Grid -->
+  <!-- Section 3: Apple-Style Bento Feature Grid -->
+  <!-- Section 3: Apple-Style Bento Feature Grid -->
+  <section class="relative bg-[#1d1d1f] text-white border-t border-white/10 pt-16 sm:pt-24 pb-12 sm:pb-16 px-4 sm:px-6">
+    <div class="max-w-[920px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <!-- Card 1 (Top-Left): 48MP Fusion Main Camera -->
+      <div class="relative rounded-3xl overflow-hidden bg-[#161617] border border-neutral-800/80">
+        <img 
+          src="iphone18pro_learnmore2.webp" 
+          alt="48MP Fusion Main camera with variable aperture" 
+          class="w-full h-auto block object-cover"
+        />
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 sm:p-8 text-left">
+          <p class="text-base sm:text-lg font-semibold leading-snug text-white">
+            48MP Fusion Main camera with variable aperture.<br>
+            Improved low light.<br>
+            Impressive depth of field.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 (Top-Right): Ultimate Pro Camera System -->
+      <div class="relative rounded-3xl overflow-hidden bg-[#161617] border border-neutral-800/80">
+        <img 
+          src="iphone18pro_learnmore3.webp" 
+          alt="Ultimate Pro camera system with custom Pro controls" 
+          class="w-full h-auto block object-cover"
+        />
+        <div class="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent p-6 sm:p-8 text-center">
+          <p class="text-base sm:text-lg font-semibold leading-snug text-white">
+            Ultimate Pro camera system<br>
+            with custom Pro controls.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 (Full-Width): Faster Wired Charging -->
+      <div class="md:col-span-2 rounded-3xl overflow-hidden bg-[#0c0c0d] border border-neutral-800/80 grid grid-cols-1 md:grid-cols-2 items-center">
+        
+        <!-- Left Text & Charging Stats -->
+        <div class="p-8 sm:p-12 text-left">
+          <!-- Green Lightning Bolt Icon -->
+          <svg class="w-7 h-7 text-[#30d158] mb-3" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M13 2L4.09 12.97A1 1 0 004.86 14.5H11v7.5l8.91-10.97A1 1 0 0019.14 9.5H13V2z"/>
+          </svg>
+          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white mb-6">
+            Faster<br>wired charging.
+          </h3>
+
+          <div class="mb-6">
+            <p class="text-xs text-neutral-400 font-medium mb-0.5">Up to</p>
+            <p class="text-lg sm:text-xl font-bold text-white leading-snug">
+              50% in around<br>15 minutes
+            </p>
+            <p class="text-[11px] text-neutral-500 mt-0.5">with compatible power adapter</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-neutral-400 font-medium mb-0.5">Up to</p>
+            <p class="text-lg sm:text-xl font-bold text-white leading-snug">
+              7 hours of video playback<br>on a 5-minute charge
+            </p>
+            <p class="text-[11px] text-neutral-500 mt-0.5">with compatible power adapter</p>
+          </div>
+        </div>
+
+        <!-- Right Transparent Phone + Cable Flush to Bottom -->
+        <!-- Right Transparent Phone + Cable Flush Top-to-Bottom -->
+        <div class="flex justify-center items-stretch self-stretch pt-0 px-6 pb-0">
+          <img 
+            src="iphone18pro_learnmore5.webp" 
+            alt="iPhone 18 Pro faster wired charging" 
+            class="w-auto h-full max-h-[440px] object-contain block pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Card 4 (Full-Width): Four Gorgeous Colors -->
+      <div class="md:col-span-2 rounded-3xl overflow-hidden bg-[#0c0c0d] border border-neutral-800/80 pt-10 sm:pt-12 px-6 pb-0 text-center flex flex-col items-center">
+        <h3 class="text-lg sm:text-2xl font-bold tracking-tight text-white leading-snug mb-8 sm:mb-10">
+          Four gorgeous colors. Two great sizes.<br>
+          One durable aluminum design.
+        </h3>
+        <img 
+          src="iphone18pro_learnmore4.webp" 
+          alt="Four gorgeous colors of iPhone 18 Pro" 
+          class="w-full max-w-[640px] h-auto block object-contain pointer-events-none select-none"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 4: iPhone 18 Pro Tech Specs (Apple Charcoal 3-Column Card Layout) -->
+  <!-- Section 4: iPhone 18 Pro Tech Specs (Apple Charcoal 3-Column Card Layout) -->
+  <section class="relative bg-[#1d1d1f] text-white py-14 sm:py-20 px-4 sm:px-6 border-t border-white/10">
+    <div class="max-w-[920px] mx-auto">
+
+      <!-- Top Product Showcase, Color Swatches & Buy Pill Button -->
+      <div class="text-center mb-10 flex flex-col items-center">
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+          iPhone 18 Pro
+        </h2>
+
+        <img 
+          src="iphone18pro_learnmore6-removebg-preview.png" 
+          alt="iPhone 18 Pro" 
+          class="h-48 sm:h-56 w-auto object-contain mb-2 pointer-events-none select-none"
+        />
+
+        <!-- Color Swatches -->
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <span class="w-3 h-3 rounded-full border border-white/25" style="background:#5A2A34" title="Burgundy"></span>
+          <span class="w-3 h-3 rounded-full border border-white/25" style="background:#A6B8CA" title="Glacier"></span>
+          <span class="w-3 h-3 rounded-full border border-white/25" style="background:#E3E4E6" title="Silver"></span>
+          <span class="w-3 h-3 rounded-full border border-white/25" style="background:#2B2B2D" title="Black"></span>
+        </div>
+
+        <p class="text-[11px] sm:text-xs text-neutral-400 mb-5">
+          Burgundy, Glacier, Silver, Black
+        </p>
+
+        <a href="index.html#iphone" class="inline-block px-7 py-1.5 rounded-full bg-[#F77FBE] hover:bg-[#D65F9E] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+          Buy
+        </a>
+      </div>
+
+      <!-- 3-Column Spec Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch text-center text-xs">
+
+        <!-- Column 1: Display, Build, Chip & Battery -->
+        <div class="bg-[#262629] border border-white/10 rounded-3xl px-6 py-8 flex flex-col justify-between">
+          <div>
+            <p class="text-3xl font-bold tracking-tight text-white mb-2">
+              6.3" <span class="text-sm font-medium text-neutral-400">or</span> 6.9"
+            </p>
+            <div class="space-y-1.5 leading-snug">
+              <p class="font-semibold text-white">Super Retina XDR display</p>
+              <p class="text-neutral-300">ProMotion technology</p>
+              <p class="text-neutral-300">Always-On display</p>
+              <p class="text-neutral-300">Dynamic Island</p>
+            </div>
+          </div>
+
+          <div class="border-t border-white/10 my-5 pt-5 space-y-1.5 leading-snug">
+            <p class="font-semibold text-white">Aluminum unibody design with Ceramic Shield back</p>
+            <p class="text-neutral-300">Ceramic Shield 2 front, 3× better scratch resistance</p>
+          </div>
+
+          <div class="border-t border-white/10 pt-5 space-y-1 leading-snug">
+            <p class="font-semibold text-white">A20 Pro chip</p>
+            <p class="text-neutral-300">6-core CPU · 7-core GPU</p>
+          </div>
+
+          <div class="border-t border-white/10 mt-5 pt-5 space-y-1.5 leading-snug">
+            <p class="font-semibold text-white">Up to 37 hours video playback on iPhone 18 Pro</p>
+            <p class="text-neutral-300">Up to 43 hours video playback on iPhone 18 Pro Max</p>
+          </div>
+        </div>
+
+        <!-- Column 2: Pro Fusion Camera System & Zoom -->
+        <div class="bg-[#262629] border border-white/10 rounded-3xl px-6 py-8 flex flex-col justify-between">
+          <div class="my-auto space-y-2 leading-snug">
+            <p class="font-semibold text-[13px] text-white mb-2.5">48MP Pro Fusion camera system</p>
+            <p class="text-neutral-300">48MP Fusion Main with variable aperture</p>
+            <p class="text-neutral-300">48MP Fusion Ultra Wide</p>
+            <p class="text-neutral-300">48MP Fusion Telephoto</p>
+            <p class="text-neutral-300">ƒ/1.48, ƒ/1.8, ƒ/2.8, ƒ/4.0 variable aperture options</p>
+            <p class="text-neutral-300">Pro controls</p>
+            <p class="text-neutral-300">Super-high-resolution photos (24MP and 48MP)</p>
+            <p class="text-neutral-300">Photographic Styles 3</p>
+            <p class="text-neutral-300">Dolby Vision up to 4K at 120 fps</p>
+            <p class="text-neutral-300">Smart focus tracking</p>
+            <p class="text-neutral-300">Cinematic mode effects from video</p>
+            <p class="text-neutral-300">Improved low-light video</p>
+            <p class="text-neutral-300">Apple Reference Image (Fusion Main)</p>
+            <p class="text-neutral-300">Next-generation portraits with Focus and Depth Control</p>
+            <p class="text-neutral-300">Macro photography</p>
+          </div>
+
+          <div class="border-t border-white/10 mt-5 pt-5 space-y-1">
+            <p class="font-semibold text-white">.5×, 1×, 2×, 4×, 8×</p>
+            <p class="text-neutral-300">Optical zoom options</p>
+          </div>
+        </div>
+
+        <!-- Column 3: Front Camera, AI, Safety & Connectivity -->
+        <div class="bg-[#262629] border border-white/10 rounded-3xl px-6 py-8 flex flex-col justify-between">
+          <div class="space-y-1.5 leading-snug">
+            <p class="font-semibold text-[13px] text-white mb-2">18MP Center Stage front camera</p>
+            <p class="text-neutral-300">Tap to zoom and rotate</p>
+            <p class="text-neutral-300">Center Stage for photos and video calls</p>
+            <p class="text-neutral-300">Ultra-stabilized video</p>
+            <p class="text-neutral-300">Dual Capture</p>
+          </div>
+
+          <div class="border-t border-white/10 my-5 pt-5 space-y-1 leading-snug">
+            <p class="font-semibold text-white">Apple Intelligence</p>
+            <p class="text-neutral-300">Siri AI</p>
+          </div>
+
+          <div class="border-t border-white/10 pt-5 space-y-1 leading-snug">
+            <p class="font-semibold text-white">Emergency SOS</p>
+            <p class="text-neutral-300">Crash Detection</p>
+          </div>
+
+          <div class="border-t border-white/10 mt-5 pt-5 space-y-1.5 leading-snug">
+            <p class="font-semibold text-white">USB-C</p>
+            <p class="text-neutral-300">Supports USB 3 for up to 20× faster transfers</p>
+            <p class="font-semibold text-white pt-2">Superfast 5G cellular</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealTargets = document.querySelectorAll([
+        // Section 2: "Most wanted." editorial header & copy
+        'section:nth-of-type(2) > div:first-child > p',
+        'section:nth-of-type(2) > div:first-child > h2',
+        // Section 2: 3-column performance stats
+        'section:nth-of-type(2) .grid > div',
+        // Section 3: All 4 Bento feature cards
+        'section:nth-of-type(3) .grid > div',
+        // Section 4: iPhone 18 Pro showcase header & 3 Tech Specs cards
+        'section:nth-of-type(4) > div > div:first-child',
+        'section:nth-of-type(4) .grid > div'
+      ].join(', '));
+
+      revealTargets.forEach((el, index) => {
+        el.classList.add('scroll-reveal');
+        const stagger = (index % 3) * 110;
+        el.style.transitionDelay = `${stagger}ms`;
+      });
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        }
+      );
+
+      revealTargets.forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

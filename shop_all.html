@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="stylesheet" href="css/kg-shell.css">
+  <!-- Shared runtime: Supabase SDK (pinned), project config, data layer, page shell -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/kg-config.js"></script>
+  <script src="js/kg-core.js"></script>
+  <script src="js/kg-shell.js"></script>
+  <style>
+    :focus-visible { outline: 3px solid #C86D8B; outline-offset: 2px; }
+    button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+    img { max-width: 100%; }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All Products | Kate's Original Gadgets</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+    .catalog-card {
+  background-color: #ffffff !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-left: 1px solid #e5e7eb !important;
+  border-right: 3px solid #F77FBE !important;
+  border-bottom: 4px solid #F77FBE !important;
+  border-radius: 16px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.catalog-card:hover {
+  transform: translateY(-2px);
+  border-top-color: #F77FBE !important;
+  border-left-color: #F77FBE !important;
+  border-right-color: #D65F9E !important;
+  border-bottom-color: #D65F9E !important;
+  box-shadow: 0 10px 20px -5px rgba(247, 127, 190, 0.25);
+}
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <div id="kg-header"></div>
+
+  <!-- HERO BANNER -->
+  <section class="w-full bg-white pt-6 pb-4 px-4 sm:px-6">
+    <!-- Featured Banner Image (Enlarged) -->
+<div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-2">
+  <img
+    src="kate1.jpg"
+    alt="Kate's Original Gadgets"
+    class="w-full h-[280px] sm:h-[380px] md:h-[430px] object-cover object-center rounded-2xl shadow-sm border border-[#F77FBE]/30"
+  />
+</div>
+  </section>
+
+  <!-- CATALOG SECTION (ONLY IPHONES — NO HEADPHONES, EARPHONES, IPAD, OR ACCESSORIES) -->
+  <section class="w-full bg-white pt-6 pb-20 px-4 sm:px-6">
+    <div class="max-w-[1280px] mx-auto">
+
+      <!-- Top Control Bar: Filter Toggle, Product Count & Sort By -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-gray-200/80">
+        <div class="flex items-center gap-4">
+          <button
+            type="button"
+            id="toggleFilterSidebarBtn"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-300 hover:border-[#F77FBE] bg-white text-xs sm:text-sm font-semibold text-gray-800 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h18l-7 8.25v5.25l-4 1.5v-6.75L3 4.5z" />
+            </svg>
+            <span>Filter</span>
+          </button>
+
+          <span id="catalogCountLabel" class="text-xs sm:text-sm text-gray-500 font-medium">
+            7 products
+          </span>
+        </div>
+
+        <!-- Sort By Dropdown -->
+        <div class="flex items-center gap-2.5">
+          <label for="sortSelect" class="text-xs sm:text-sm font-semibold text-gray-800">Sort by:</label>
+          <div class="relative">
+            <select
+              id="sortSelect"
+              class="appearance-none pl-4 pr-9 py-2 rounded-full border border-gray-300 hover:border-[#F77FBE] focus:border-[#F77FBE] focus:outline-none bg-white text-xs sm:text-sm text-gray-700 font-medium cursor-pointer"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="alpha-asc">Alphabetically, A-Z</option>
+              <option value="alpha-desc">Alphabetically, Z-A</option>
+            </select>
+            <svg class="w-4 h-4 text-gray-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Layout -->
+      <div class="flex flex-col lg:flex-row items-start gap-8">
+
+        <!-- LEFT FILTER LANE (Availability & Price Only) -->
+        <aside id="filterSidebar" class="w-full lg:w-[250px] shrink-0 space-y-6">
+
+          <!-- Availability Accordion -->
+          <div class="border-b border-gray-200/80 pb-6">
+            <button
+              type="button"
+              onclick="toggleAccordion('availabilityBody', 'availabilityIcon')"
+              class="w-full flex items-center justify-between text-left text-sm font-bold text-gray-900 mb-3.5 cursor-pointer"
+            >
+              <span>Availability</span>
+              <span id="availabilityIcon" class="text-gray-500 font-normal text-base leading-none">&minus;</span>
+            </button>
+
+            <div id="availabilityBody" class="space-y-2.5 text-xs sm:text-sm text-gray-700">
+              <label class="flex items-center justify-between cursor-pointer group">
+                <span class="inline-flex items-center gap-2.5">
+                  <input
+                    type="checkbox"
+                    id="filterInStock"
+                    value="in-stock"
+                    class="availability-checkbox w-4 h-4 rounded border-gray-300 accent-[#F77FBE] cursor-pointer"
+                  />
+                  <span class="group-hover:text-gray-900">In stock</span>
+                </span>
+                <span id="inStockCount" class="text-xs text-gray-400">6</span>
+              </label>
+
+              <label class="flex items-center justify-between cursor-pointer group">
+                <span class="inline-flex items-center gap-2.5">
+                  <input
+                    type="checkbox"
+                    id="filterOutOfStock"
+                    value="out-of-stock"
+                    class="availability-checkbox w-4 h-4 rounded border-gray-300 accent-[#F77FBE] cursor-pointer"
+                  />
+                  <span class="group-hover:text-gray-900">Out of stock</span>
+                </span>
+                <span id="outOfStockCount" class="text-xs text-gray-400">1</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Accordion -->
+          <div class="border-b border-gray-200/80 pb-6">
+            <button
+              type="button"
+              onclick="toggleAccordion('priceBody', 'priceIcon')"
+              class="w-full flex items-center justify-between text-left text-sm font-bold text-gray-900 mb-2 cursor-pointer"
+            >
+              <span>Price</span>
+              <span id="priceIcon" class="text-gray-500 font-normal text-base leading-none">&minus;</span>
+            </button>
+
+            <div id="priceBody">
+              <p class="text-xs text-gray-500 mb-4">
+                The highest price is &#8369;119,990.00
+              </p>
+
+              <!-- Dual Range Slider -->
+              <div class="relative h-5 flex items-center mb-4">
+                <div class="w-full h-1 bg-gray-200 rounded-full relative">
+                  <div id="priceRangeFill" class="h-1 bg-[#F77FBE] rounded-full absolute left-0 right-0"></div>
+                </div>
+                <input
+                  id="minRangeSlider"
+                  type="range"
+                  min="0"
+                  max="119990"
+                  step="100"
+                  value="0"
+                  aria-label="Minimum price slider"
+                  class="dual-range-input absolute inset-0 w-full appearance-none bg-transparent pointer-events-none"
+                />
+                <input
+                  id="maxRangeSlider"
+                  type="range"
+                  min="0"
+                  max="119990"
+                  step="100"
+                  value="119990"
+                  aria-label="Maximum price slider"
+                  class="dual-range-input absolute inset-0 w-full appearance-none bg-transparent pointer-events-none"
+                />
+              </div>
+
+              <!-- Min & Max Currency Inputs -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="flex items-center px-3 py-2 rounded-full border border-gray-300 focus-within:border-[#F77FBE] bg-white">
+                  <span class="text-xs text-gray-400 mr-1.5">&#8369;</span>
+                  <input
+                    id="minPriceInput"
+                    type="number"
+                    min="0"
+                    max="119990"
+                    value="0"
+                    aria-label="Minimum price"
+                    class="w-full text-xs text-gray-700 focus:outline-none bg-transparent"
+                  />
+                </div>
+
+                <div class="flex items-center px-3 py-2 rounded-full border border-gray-300 focus-within:border-[#F77FBE] bg-white">
+                  <span class="text-xs text-gray-400 mr-1.5">&#8369;</span>
+                  <input
+                    id="maxPriceInput"
+                    type="number"
+                    min="0"
+                    max="119990"
+                    value="119990"
+                    aria-label="Maximum price"
+                    class="w-full text-xs text-gray-700 focus:outline-none bg-transparent"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clear All Filters Link -->
+          <button
+            type="button"
+            id="clearAllFiltersBtn"
+            class="hidden text-xs font-semibold text-[#F77FBE] hover:text-[#D65F9E] underline underline-offset-4 cursor-pointer"
+          >
+            Clear all filters
+          </button>
+
+        </aside>
+
+        <!-- RIGHT IPHONE-ONLY GRID (7 iPhones — Zero Accessories, Zero Sale %, Zero Stock Badges) -->
+        <div class="flex-1 w-full">
+          <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+            <!-- 1. iPhone Duo -->
+            <a
+              href="iphone-duo-buy.html"
+              data-name="iPhone Duo"
+              data-price="119990"
+              data-stock="in-stock"
+              data-featured="1"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphoneduo.webp" alt="iPhone Duo" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone Duo</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;119,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#e3e4e6] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#2c2d30] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 2. iPhone Air -->
+            <a
+              href="iphoneair_buy.html"
+              data-name="iPhone Air"
+              data-price="72990"
+              data-stock="in-stock"
+              data-featured="2"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphoneair_buy1.webp" alt="iPhone Air" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone Air</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;72,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#C5D9E8] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#E8DFCE] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#F5F5F7] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#262729] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 3. iPhone 18 Pro -->
+            <a
+              href="iphone18pro_buy.html"
+              data-name="iPhone 18 Pro"
+              data-price="84990"
+              data-stock="in-stock"
+              data-featured="3"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone18pro_burgundy.webp" alt="iPhone 18 Pro" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 18 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;84,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#b8a99a] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#e5e5e7] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#2b2c2f] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 4. iPhone 17 Pro -->
+            <a
+              href="iphone17pro_buy.html"
+              data-name="iPhone 17 Pro"
+              data-price="79990"
+              data-stock="in-stock"
+              data-featured="4"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone17pro_orange.webp" alt="iPhone 17 Pro" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 17 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;79,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#d47a4c] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#2e3a4e] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#e6e6e8] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 5. iPhone 17 -->
+            <a
+              href="iphone17_buy.html"
+              data-name="iPhone 17"
+              data-price="57990"
+              data-stock="in-stock"
+              data-featured="5"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone17_buy1.webp" alt="iPhone 17" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 17</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;57,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#d7c7e8] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#b9d4c4] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#a8c5e5] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#2b2c2e] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 6. iPhone 16 -->
+            <a
+              href="iphone16_buy.html"
+              data-name="iPhone 16"
+              data-price="49990"
+              data-stock="in-stock"
+              data-featured="6"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone16_buy1.webp" alt="iPhone 16" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 16</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;49,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#92a8e8] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#a7d4cf] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#f2b5d4] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#2b2c2e] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 7. iPhone 15 -->
+            <a
+              href="product_buy.html?model=15"
+              data-name="iPhone 15"
+              data-price="42990"
+              data-stock="out-of-stock"
+              data-featured="7"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone15_pink.webp" alt="iPhone 15" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 15</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;42,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#f4cdd4] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#d3e2ed] border border-gray-300"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#2c2d30] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 8. iPhone 14 -->
+            <a
+              href="product_buy.html?model=14"
+              data-name="iPhone 14"
+              data-price="34990"
+              data-stock="in-stock"
+              data-featured="8"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone14_blue.webp" alt="iPhone 14" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 14</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;34,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Midnight" class="w-3.5 h-3.5 rounded-full bg-[#242930] border border-gray-300"></span>
+                  <span title="Blue" class="w-3.5 h-3.5 rounded-full bg-[#9bb5ce] border border-gray-300"></span>
+                  <span title="Starlight" class="w-3.5 h-3.5 rounded-full bg-[#f5f3ef] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 9. iPhone 13 Pro -->
+            <!-- 9. iPhone 13 Pro (6.1" Compact Pro Scale) -->
+            <a
+              href="product_buy.html?model=13-pro"
+              data-name="iPhone 13 Pro"
+              data-price="37990"
+              data-stock="in-stock"
+              data-featured="9"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone13pro_blue.jpg" alt="iPhone 13 Pro" class="max-h-36 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 13 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;37,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Graphite" class="w-3.5 h-3.5 rounded-full bg-[#4c4b49] border border-gray-300"></span>
+                  <span title="Sierra Blue" class="w-3.5 h-3.5 rounded-full bg-[#9bb5ce] border border-gray-300"></span>
+                  <span title="Gold" class="w-3.5 h-3.5 rounded-full bg-[#fae7cf] border border-gray-300"></span>
+                  <span title="Silver" class="w-3.5 h-3.5 rounded-full bg-[#f5f5f0] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 10. iPhone 13 Pro Max (6.7" Large Pro Max Scale) -->
+            <a
+              href="product_buy.html?model=13-pro&variant=max"
+              data-name="iPhone 13 Pro Max"
+              data-price="41990"
+              data-stock="in-stock"
+              data-featured="10"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-3 mb-4 overflow-hidden">
+                <img src="iphone13pro_gold.jpg" alt="iPhone 13 Pro Max" class="max-h-48 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 13 Pro Max</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;41,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Graphite" class="w-3.5 h-3.5 rounded-full bg-[#4c4b49] border border-gray-300"></span>
+                  <span title="Sierra Blue" class="w-3.5 h-3.5 rounded-full bg-[#9bb5ce] border border-gray-300"></span>
+                  <span title="Gold" class="w-3.5 h-3.5 rounded-full bg-[#fae7cf] border border-gray-300"></span>
+                  <span title="Silver" class="w-3.5 h-3.5 rounded-full bg-[#f5f5f0] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 11. iPhone 14 Pro (6.1" Compact Pro Scale) -->
+            <a
+              href="product_buy.html?model=14-pro"
+              data-name="iPhone 14 Pro"
+              data-price="45990"
+              data-stock="in-stock"
+              data-featured="11"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone14pro_purple.jpg" alt="iPhone 14 Pro" class="max-h-36 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 14 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;45,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Deep Purple" class="w-3.5 h-3.5 rounded-full bg-[#594f63] border border-gray-300"></span>
+                  <span title="Space Black" class="w-3.5 h-3.5 rounded-full bg-[#2b2a29] border border-gray-300"></span>
+                  <span title="Gold" class="w-3.5 h-3.5 rounded-full bg-[#f4e8ce] border border-gray-300"></span>
+                  <span title="Silver" class="w-3.5 h-3.5 rounded-full bg-[#f0f2f2] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 12. iPhone 14 Pro Max (6.7" Large Pro Max Scale) -->
+            <a
+              href="product_buy.html?model=14-pro&variant=max"
+              data-name="iPhone 14 Pro Max"
+              data-price="49990"
+              data-stock="in-stock"
+              data-featured="12"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-3 mb-4 overflow-hidden">
+                <img src="iphone14pro_gold.jpg" alt="iPhone 14 Pro Max" class="max-h-48 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 14 Pro Max</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;49,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Deep Purple" class="w-3.5 h-3.5 rounded-full bg-[#594f63] border border-gray-300"></span>
+                  <span title="Space Black" class="w-3.5 h-3.5 rounded-full bg-[#2b2a29] border border-gray-300"></span>
+                  <span title="Gold" class="w-3.5 h-3.5 rounded-full bg-[#f4e8ce] border border-gray-300"></span>
+                  <span title="Silver" class="w-3.5 h-3.5 rounded-full bg-[#f0f2f2] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 13. iPhone 15 Pro (6.1" Compact Pro Scale) -->
+            <a
+              href="product_buy.html?model=15-pro"
+              data-name="iPhone 15 Pro"
+              data-price="51990"
+              data-stock="in-stock"
+              data-featured="13"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone15pro_blue.jpg" alt="iPhone 15 Pro" class="max-h-36 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 15 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;51,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Blue Titanium" class="w-3.5 h-3.5 rounded-full bg-[#3f4b5e] border border-gray-300"></span>
+                  <span title="Natural Titanium" class="w-3.5 h-3.5 rounded-full bg-[#b5b0a6] border border-gray-300"></span>
+                  <span title="Black Titanium" class="w-3.5 h-3.5 rounded-full bg-[#2f3033] border border-gray-300"></span>
+                  <span title="White Titanium" class="w-3.5 h-3.5 rounded-full bg-[#f2f1ed] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 14. iPhone 15 Pro Max (6.7" Large Pro Max Scale) -->
+            <a
+              href="product_buy.html?model=15-pro&variant=max"
+              data-name="iPhone 15 Pro Max"
+              data-price="56990"
+              data-stock="in-stock"
+              data-featured="14"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-3 mb-4 overflow-hidden">
+                <img src="iphone15pro_natural.jpg" alt="iPhone 15 Pro Max" class="max-h-48 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 15 Pro Max</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;56,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Blue Titanium" class="w-3.5 h-3.5 rounded-full bg-[#3f4b5e] border border-gray-300"></span>
+                  <span title="Natural Titanium" class="w-3.5 h-3.5 rounded-full bg-[#b5b0a6] border border-gray-300"></span>
+                  <span title="Black Titanium" class="w-3.5 h-3.5 rounded-full bg-[#2f3033] border border-gray-300"></span>
+                  <span title="White Titanium" class="w-3.5 h-3.5 rounded-full bg-[#f2f1ed] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 15. iPhone 16 Pro (6.3" Compact Pro Scale) -->
+            <a
+              href="product_buy.html?model=16-pro"
+              data-name="iPhone 16 Pro"
+              data-price="69990"
+              data-stock="in-stock"
+              data-featured="15"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone16pro_desert.jpg" alt="iPhone 16 Pro" class="max-h-36 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 16 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;69,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Desert Titanium" class="w-3.5 h-3.5 rounded-full bg-[#bfa48f] border border-gray-300"></span>
+                  <span title="Natural Titanium" class="w-3.5 h-3.5 rounded-full bg-[#c2bcb2] border border-gray-300"></span>
+                  <span title="White Titanium" class="w-3.5 h-3.5 rounded-full bg-[#f2f1ed] border border-gray-300"></span>
+                  <span title="Black Titanium" class="w-3.5 h-3.5 rounded-full bg-[#2f3033] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 16. iPhone 16 Pro Max (6.9" Large Pro Max Scale) -->
+            <a
+              href="product_buy.html?model=16-pro&variant=max"
+              data-name="iPhone 16 Pro Max"
+              data-price="84990"
+              data-stock="in-stock"
+              data-featured="16"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-3 mb-4 overflow-hidden">
+                <img src="iphone16pro_black.jpg" alt="iPhone 16 Pro Max" class="max-h-48 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 16 Pro Max</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;84,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Desert Titanium" class="w-3.5 h-3.5 rounded-full bg-[#bfa48f] border border-gray-300"></span>
+                  <span title="Natural Titanium" class="w-3.5 h-3.5 rounded-full bg-[#c2bcb2] border border-gray-300"></span>
+                  <span title="White Titanium" class="w-3.5 h-3.5 rounded-full bg-[#f2f1ed] border border-gray-300"></span>
+                  <span title="Black Titanium" class="w-3.5 h-3.5 rounded-full bg-[#2f3033] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 17. iPhone 12 Pro (6.1" Compact Pro Scale) -->
+            <a
+              href="product_buy.html?model=12-pro"
+              data-name="iPhone 12 Pro"
+              data-price="28990"
+              data-stock="in-stock"
+              data-featured="17"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone12pro_blue.jpg" alt="iPhone 12 Pro" class="max-h-36 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 12 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;28,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Pacific Blue" class="w-3.5 h-3.5 rounded-full bg-[#2d4e5c] border border-gray-300"></span>
+                  <span title="Gold" class="w-3.5 h-3.5 rounded-full bg-[#fae7cf] border border-gray-300"></span>
+                  <span title="Graphite" class="w-3.5 h-3.5 rounded-full bg-[#4c4b49] border border-gray-300"></span>
+                  <span title="Silver" class="w-3.5 h-3.5 rounded-full bg-[#f5f5f0] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 18. iPhone 12 Pro Max (6.7" Large Pro Max Scale) -->
+            <a
+              href="product_buy.html?model=12-pro&variant=max"
+              data-name="iPhone 12 Pro Max"
+              data-price="32990"
+              data-stock="in-stock"
+              data-featured="18"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-3 mb-4 overflow-hidden">
+                <img src="iphone12pro_gold.jpg" alt="iPhone 12 Pro Max" class="max-h-48 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 12 Pro Max</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;32,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Pacific Blue" class="w-3.5 h-3.5 rounded-full bg-[#2d4e5c] border border-gray-300"></span>
+                  <span title="Gold" class="w-3.5 h-3.5 rounded-full bg-[#fae7cf] border border-gray-300"></span>
+                  <span title="Graphite" class="w-3.5 h-3.5 rounded-full bg-[#4c4b49] border border-gray-300"></span>
+                  <span title="Silver" class="w-3.5 h-3.5 rounded-full bg-[#f5f5f0] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 19. iPhone 12 -->
+            <a
+              href="product_buy.html?model=12"
+              data-name="iPhone 12"
+              data-price="23990"
+              data-stock="in-stock"
+              data-featured="19"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone12_purple.jpg" alt="iPhone 12" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 12</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;23,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Purple" class="w-3.5 h-3.5 rounded-full bg-[#b7aed6] border border-gray-300"></span>
+                  <span title="Blue" class="w-3.5 h-3.5 rounded-full bg-[#1f5673] border border-gray-300"></span>
+                  <span title="Green" class="w-3.5 h-3.5 rounded-full bg-[#d8eed8] border border-gray-300"></span>
+                  <span title="(PRODUCT)RED" class="w-3.5 h-3.5 rounded-full bg-[#d9383a] border border-gray-300"></span>
+                  <span title="Black" class="w-3.5 h-3.5 rounded-full bg-[#242528] border border-gray-300"></span>
+                  <span title="White" class="w-3.5 h-3.5 rounded-full bg-[#f5f5f0] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 20. iPhone 13 -->
+            <a
+              href="product_buy.html?model=13"
+              data-name="iPhone 13"
+              data-price="28990"
+              data-stock="in-stock"
+              data-featured="20"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone13_pink.jpg" alt="iPhone 13" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 13</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;28,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Pink" class="w-3.5 h-3.5 rounded-full bg-[#faddd7] border border-gray-300"></span>
+                  <span title="Blue" class="w-3.5 h-3.5 rounded-full bg-[#276787] border border-gray-300"></span>
+                  <span title="Green" class="w-3.5 h-3.5 rounded-full bg-[#394c38] border border-gray-300"></span>
+                  <span title="Midnight" class="w-3.5 h-3.5 rounded-full bg-[#232a31] border border-gray-300"></span>
+                  <span title="Starlight" class="w-3.5 h-3.5 rounded-full bg-[#faf6f2] border border-gray-300"></span>
+                  <span title="(PRODUCT)RED" class="w-3.5 h-3.5 rounded-full bg-[#bf0013] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 21. iPhone 11 Pro (5.8" Compact Pro Scale) -->
+            <a
+              href="product_buy.html?model=11-pro"
+              data-name="iPhone 11 Pro"
+              data-price="21990"
+              data-stock="in-stock"
+              data-featured="21"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone11pro_green.jpg" alt="iPhone 11 Pro" class="max-h-36 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 11 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;21,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Midnight Green" class="w-3.5 h-3.5 rounded-full bg-[#4e5851] border border-gray-300"></span>
+                  <span title="Gold" class="w-3.5 h-3.5 rounded-full bg-[#fad7bd] border border-gray-300"></span>
+                  <span title="Space Gray" class="w-3.5 h-3.5 rounded-full bg-[#535150] border border-gray-300"></span>
+                  <span title="Silver" class="w-3.5 h-3.5 rounded-full bg-[#ebebe3] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            
+            <a
+              href="product_buy.html?model=11-pro&variant=max"
+              data-name="iPhone 11 Pro Max"
+              data-price="25990"
+              data-stock="in-stock"
+              data-featured="22"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-3 mb-4 overflow-hidden">
+                <img src="iphone11pro_gold.jpg" alt="iPhone 11 Pro Max" class="max-h-48 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 11 Pro Max</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;25,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Midnight Green" class="w-3.5 h-3.5 rounded-full bg-[#4e5851] border border-gray-300"></span>
+                  <span title="Gold" class="w-3.5 h-3.5 rounded-full bg-[#fad7bd] border border-gray-300"></span>
+                  <span title="Space Gray" class="w-3.5 h-3.5 rounded-full bg-[#535150] border border-gray-300"></span>
+                  <span title="Silver" class="w-3.5 h-3.5 rounded-full bg-[#ebebe3] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 23. iPhone 11 -->
+            <a
+              href="product_buy.html?model=11"
+              data-name="iPhone 11"
+              data-price="17990"
+              data-stock="in-stock"
+              data-featured="23"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone11_purple.jpg" alt="iPhone 11" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 11</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;17,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Purple" class="w-3.5 h-3.5 rounded-full bg-[#d1cdda] border border-gray-300"></span>
+                  <span title="Green" class="w-3.5 h-3.5 rounded-full bg-[#aee1cd] border border-gray-300"></span>
+                  <span title="Yellow" class="w-3.5 h-3.5 rounded-full bg-[#ffe681] border border-gray-300"></span>
+                  <span title="(PRODUCT)RED" class="w-3.5 h-3.5 rounded-full bg-[#ba0c2e] border border-gray-300"></span>
+                  <span title="Black" class="w-3.5 h-3.5 rounded-full bg-[#1f2020] border border-gray-300"></span>
+                  <span title="White" class="w-3.5 h-3.5 rounded-full bg-[#f9f6ef] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 24. iPhone XR -->
+            <a
+              href="product_buy.html?model=xr"
+              data-name="iPhone XR"
+              data-price="14990"
+              data-stock="in-stock"
+              data-featured="24"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphonexr_blue.jpg" alt="iPhone XR" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone XR</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From &#8369;14,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span title="Blue" class="w-3.5 h-3.5 rounded-full bg-[#48aee6] border border-gray-300"></span>
+                  <span title="Yellow" class="w-3.5 h-3.5 rounded-full bg-[#f3d060] border border-gray-300"></span>
+                  <span title="(PRODUCT)RED" class="w-3.5 h-3.5 rounded-full bg-[#ba0c2e] border border-gray-300"></span>
+                  <span title="Black" class="w-3.5 h-3.5 rounded-full bg-[#1f2020] border border-gray-300"></span>
+                  <span title="White" class="w-3.5 h-3.5 rounded-full bg-[#f9f6ef] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+            <!-- PRE-OWNED: iPhone 16 Pro Max -->
+            <a
+              href="product_buy.html?model=preowned-16-pro&variant=max"
+              data-name="iPhone 16 Pro Max"
+              data-price="58990"
+              data-stock="in-stock"
+              data-condition="pre-owned"
+              data-featured="25"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone16pro_black.jpg" alt="Pre-Owned iPhone 16 Pro Max" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <span class="pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5">Pre-Owned</span>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 16 Pro Max</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From ₱58,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#bfa48f] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#c2bcb2] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f2f1ed] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2f3033] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PRE-OWNED: iPhone 16 Pro -->
+            <a
+              href="product_buy.html?model=preowned-16-pro"
+              data-name="iPhone 16 Pro"
+              data-price="52990"
+              data-stock="in-stock"
+              data-condition="pre-owned"
+              data-featured="26"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone16pro_desert.jpg" alt="Pre-Owned iPhone 16 Pro" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <span class="pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5">Pre-Owned</span>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 16 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From ₱52,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#bfa48f] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#c2bcb2] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f2f1ed] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2f3033] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PRE-OWNED: iPhone 16 -->
+            <a
+              href="product_buy.html?model=preowned-16"
+              data-name="iPhone 16"
+              data-price="39990"
+              data-stock="in-stock"
+              data-condition="pre-owned"
+              data-featured="27"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone16_buy1.webp" alt="Pre-Owned iPhone 16" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <span class="pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5">Pre-Owned</span>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 16</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From ₱39,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#92a8e0] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#9e7dcf] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f2f1ed] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2f3033] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PRE-OWNED: iPhone 15 Pro Max -->
+            <a
+              href="product_buy.html?model=preowned-15-pro&variant=max"
+              data-name="iPhone 15 Pro Max"
+              data-price="47990"
+              data-stock="in-stock"
+              data-condition="pre-owned"
+              data-featured="28"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone15pro_natural.jpg" alt="Pre-Owned iPhone 15 Pro Max" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <span class="pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5">Pre-Owned</span>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 15 Pro Max</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From ₱47,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#3f4b5e] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#b5b0a6] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2f3033] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f2f1ed] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PRE-OWNED: iPhone 15 Pro -->
+            <a
+              href="product_buy.html?model=preowned-15-pro"
+              data-name="iPhone 15 Pro"
+              data-price="42990"
+              data-stock="in-stock"
+              data-condition="pre-owned"
+              data-featured="29"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone15pro_blue.jpg" alt="Pre-Owned iPhone 15 Pro" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <span class="pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5">Pre-Owned</span>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 15 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From ₱42,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#3f4b5e] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#b5b0a6] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2f3033] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f2f1ed] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PRE-OWNED: iPhone 15 -->
+            <a
+              href="product_buy.html?model=preowned-15"
+              data-name="iPhone 15"
+              data-price="34990"
+              data-stock="in-stock"
+              data-condition="pre-owned"
+              data-featured="30"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone15_pink.webp" alt="Pre-Owned iPhone 15" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <span class="pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5">Pre-Owned</span>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 15</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From ₱34,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f4cdd4] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#d3e2ed] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2c2d30] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PRE-OWNED: iPhone 14 Pro Max -->
+            <a
+              href="product_buy.html?model=preowned-14-pro&variant=max"
+              data-name="iPhone 14 Pro Max"
+              data-price="41990"
+              data-stock="in-stock"
+              data-condition="pre-owned"
+              data-featured="31"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone14pro_gold.jpg" alt="Pre-Owned iPhone 14 Pro Max" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <span class="pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5">Pre-Owned</span>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 14 Pro Max</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From ₱41,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#594f63] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2b2a29] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f4e8ce] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f0f2f2] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PRE-OWNED: iPhone 14 Pro -->
+            <a
+              href="product_buy.html?model=preowned-14-pro"
+              data-name="iPhone 14 Pro"
+              data-price="37990"
+              data-stock="in-stock"
+              data-condition="pre-owned"
+              data-featured="32"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone14pro_purple.jpg" alt="Pre-Owned iPhone 14 Pro" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <span class="pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5">Pre-Owned</span>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 14 Pro</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From ₱37,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#594f63] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2b2a29] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f4e8ce] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f0f2f2] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PRE-OWNED: iPhone 14 -->
+            <a
+              href="product_buy.html?model=preowned-14"
+              data-name="iPhone 14"
+              data-price="27990"
+              data-stock="in-stock"
+              data-condition="pre-owned"
+              data-featured="33"
+              class="catalog-card group rounded-2xl bg-white border border-gray-200/90 hover:border-[#F77FBE] p-4 flex flex-col justify-between transition-all duration-200 hover:shadow-md"
+            >
+              <div class="h-52 w-full rounded-xl bg-[#fafafa] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                <img src="iphone14_blue.webp" alt="Pre-Owned iPhone 14" class="max-h-44 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div>
+                <span class="pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5">Pre-Owned</span>
+                <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#D65F9E] transition-colors">iPhone 14</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-800 mt-1">From ₱27,990.00</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#242930] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#9bb5ce] border border-gray-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f5f3ef] border border-gray-300"></span>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Empty Filter Result Message -->
+          <div id="noProductsMessage" class="hidden py-16 text-center">
+            <p class="text-sm font-semibold text-gray-900">No iPhone models match your selected availability or price range.</p>
+            <button
+              type="button"
+              onclick="document.getElementById('clearAllFiltersBtn').click()"
+              class="mt-3 px-4 py-2 rounded-full bg-[#F77FBE] hover:bg-[#D65F9E] text-white text-xs font-semibold transition cursor-pointer"
+            >
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<!-- Interactive Availability, Price Range & Sort Script -->
+  <script>
+    function toggleAccordion(bodyId, iconId) {
+      const body = document.getElementById(bodyId);
+      const icon = document.getElementById(iconId);
+      if (!body || !icon) return;
+      const isHidden = body.classList.toggle('hidden');
+      icon.innerHTML = isHidden ? '+' : '&minus;';
+    }
+
+    (() => {
+      const MAX_LIMIT = 119990;
+      const toggleSidebarBtn = document.getElementById('toggleFilterSidebarBtn');
+      const sidebar = document.getElementById('filterSidebar');
+      const grid = document.getElementById('catalogGrid');
+      const cards = Array.from(document.querySelectorAll('.catalog-card'));
+      const countLabel = document.getElementById('catalogCountLabel');
+      const noProductsMsg = document.getElementById('noProductsMessage');
+      const clearBtn = document.getElementById('clearAllFiltersBtn');
+
+      const inStockBox = document.getElementById('filterInStock');
+      const outOfStockBox = document.getElementById('filterOutOfStock');
+      const minSlider = document.getElementById('minRangeSlider');
+      const maxSlider = document.getElementById('maxRangeSlider');
+      const minInput = document.getElementById('minPriceInput');
+      const maxInput = document.getElementById('maxPriceInput');
+      const rangeFill = document.getElementById('priceRangeFill');
+      const sortSelect = document.getElementById('sortSelect');
+
+      document.getElementById('inStockCount').textContent = cards.filter(c => c.dataset.stock === 'in-stock').length;
+      document.getElementById('outOfStockCount').textContent = cards.filter(c => c.dataset.stock === 'out-of-stock').length;
+
+      if (toggleSidebarBtn && sidebar) {
+        toggleSidebarBtn.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+        });
+      }
+
+      function updateSliderTrack(minVal, maxVal) {
+        const leftPercent = (minVal / MAX_LIMIT) * 100;
+        const rightPercent = 100 - (maxVal / MAX_LIMIT) * 100;
+        rangeFill.style.left = leftPercent + '%';
+        rangeFill.style.right = rightPercent + '%';
+      }
+
+      function filterAndSortCatalog() {
+        const minVal = Math.max(0, Number(minInput.value) || 0);
+        const maxVal = Math.min(MAX_LIMIT, Number(maxInput.value) === 0 ? 0 : (Number(maxInput.value) || MAX_LIMIT));
+        const checkIn = inStockBox.checked;
+        const checkOut = outOfStockBox.checked;
+        const sortBy = sortSelect.value;
+
+        updateSliderTrack(minVal, maxVal);
+
+        const isFiltered = checkIn || checkOut || minVal > 0 || maxVal < MAX_LIMIT;
+        clearBtn.classList.toggle('hidden', !isFiltered);
+
+        const sorted = [...cards].sort((a, b) => {
+          if (sortBy === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+          if (sortBy === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
+          if (sortBy === 'alpha-asc') return a.dataset.name.localeCompare(b.dataset.name);
+          if (sortBy === 'alpha-desc') return b.dataset.name.localeCompare(a.dataset.name);
+          return Number(a.dataset.featured) - Number(b.dataset.featured);
+        });
+
+        let visible = 0;
+        sorted.forEach(card => {
+          const price = Number(card.dataset.price);
+          const stock = card.dataset.stock;
+
+          const stockOk = (!checkIn && !checkOut) || (checkIn && stock === 'in-stock') || (checkOut && stock === 'out-of-stock');
+          const priceOk = price >= minVal && price <= maxVal;
+
+          if (stockOk && priceOk) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+          grid.appendChild(card);
+        });
+
+        countLabel.textContent = `${visible} ${visible === 1 ? 'product' : 'products'}`;
+        noProductsMsg.classList.toggle('hidden', visible > 0);
+      }
+
+      minSlider.addEventListener('input', () => {
+        if (Number(minSlider.value) > Number(maxSlider.value)) {
+          minSlider.value = maxSlider.value;
+        }
+        minInput.value = minSlider.value;
+        filterAndSortCatalog();
+      });
+
+      maxSlider.addEventListener('input', () => {
+        if (Number(maxSlider.value) < Number(minSlider.value)) {
+          maxSlider.value = minSlider.value;
+        }
+        maxInput.value = maxSlider.value;
+        filterAndSortCatalog();
+      });
+
+      minInput.addEventListener('input', () => {
+        const val = Math.min(Math.max(0, Number(minInput.value) || 0), Number(maxInput.value));
+        minSlider.value = val;
+        filterAndSortCatalog();
+      });
+
+      maxInput.addEventListener('input', () => {
+        const val = Math.max(Math.min(MAX_LIMIT, Number(maxInput.value) || 0), Number(minInput.value));
+        maxSlider.value = val;
+        filterAndSortCatalog();
+      });
+
+      inStockBox.addEventListener('change', filterAndSortCatalog);
+      outOfStockBox.addEventListener('change', filterAndSortCatalog);
+      sortSelect.addEventListener('change', filterAndSortCatalog);
+
+      clearBtn.addEventListener('click', () => {
+        inStockBox.checked = false;
+        outOfStockBox.checked = false;
+        minSlider.value = 0;
+        maxSlider.value = MAX_LIMIT;
+        minInput.value = 0;
+        maxInput.value = MAX_LIMIT;
+        filterAndSortCatalog();
+      });
+
+      updateSliderTrack(0, MAX_LIMIT);
+    })();
+  </script>
+  <script>
+  (() => {
+    const ROUTE_MAP = {
+      "product_buy.html?model=16-pro": "product_buy.html?model=16-pro",
+      "product_buy.html?model=16-pro&variant=max": "product_buy.html?model=16-pro&variant=max",
+      "iphone15_buy.html": "product_buy.html?model=15",
+      "product_buy.html?model=15-pro": "product_buy.html?model=15-pro",
+      "product_buy.html?model=15-pro&variant=max": "product_buy.html?model=15-pro&variant=max",
+      "product_buy.html?model=14": "product_buy.html?model=14",
+      "product_buy.html?model=14-pro": "product_buy.html?model=14-pro",
+      "product_buy.html?model=14-pro&variant=max": "product_buy.html?model=14-pro&variant=max",
+      "product_buy.html?model=13": "product_buy.html?model=13",
+      "product_buy.html?model=13-pro": "product_buy.html?model=13-pro",
+      "product_buy.html?model=13-pro&variant=max": "product_buy.html?model=13-pro&variant=max",
+      "product_buy.html?model=12": "product_buy.html?model=12",
+      "product_buy.html?model=12-pro": "product_buy.html?model=12-pro",
+      "product_buy.html?model=12-pro&variant=max": "product_buy.html?model=12-pro&variant=max",
+      "product_buy.html?model=11": "product_buy.html?model=11",
+      "product_buy.html?model=11-pro": "product_buy.html?model=11-pro",
+      "product_buy.html?model=11-pro&variant=max": "product_buy.html?model=11-pro&variant=max",
+      "product_buy.html?model=xr": "product_buy.html?model=xr"
+    };
+
+    const rewriteAll = () => {
+      document.querySelectorAll("a[href]").forEach((a) => {
+        const clean = (a.getAttribute("href") || "").replace(/^\.?\//, "").toLowerCase();
+        if (ROUTE_MAP[clean]) a.setAttribute("href", ROUTE_MAP[clean]);
+      });
+
+      document.querySelectorAll("[onclick]").forEach((el) => {
+        const oc = el.getAttribute("onclick") || "";
+        for (const [oldFile, newUrl] of Object.entries(ROUTE_MAP)) {
+          if (oc.toLowerCase().includes(oldFile)) {
+            el.setAttribute("onclick", `window.location.href='${newUrl}'`);
+            break;
+          }
+        }
+      });
+    };
+
+    // Intercept clicks in capture phase before any inline onclick or card handler runs
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("a[href], [onclick], [data-href], [data-url]");
+      if (!target) return;
+
+      const raw = (
+        target.getAttribute("href") ||
+        target.getAttribute("onclick") ||
+        target.getAttribute("data-href") ||
+        target.getAttribute("data-url") ||
+        ""
+      ).toLowerCase();
+
+      for (const [oldFile, newUrl] of Object.entries(ROUTE_MAP)) {
+        if (raw.includes(oldFile)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          window.location.href = newUrl;
+          return;
+        }
+      }
+    }, true);
+
+    rewriteAll();
+    new MutationObserver(rewriteAll).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const PRE_OWNED_MODELS = new Set([
+      "iphone 13 pro",
+      "iphone 13 pro max",
+      "iphone 13",
+      "iphone 12 pro",
+      "iphone 12 pro max",
+      "iphone 12",
+      "iphone 11 pro",
+      "iphone 11 pro max",
+      "iphone 11",
+      "iphone xr"
+    ]);
+
+    document.querySelectorAll("#catalogGrid .catalog-card").forEach((card) => {
+      const name = (card.getAttribute("data-name") || "").trim().toLowerCase();
+      if (!PRE_OWNED_MODELS.has(name)) return;
+
+      card.setAttribute("data-condition", "pre-owned");
+      const titleEl = card.querySelector("h3");
+      if (titleEl && !card.querySelector(".pre-owned-badge")) {
+        const badge = document.createElement("span");
+        badge.className = "pre-owned-badge inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF5F9] text-[#F77FBE] border border-[#F77FBE]/40 mb-1.5";
+        badge.textContent = "Pre-Owned";
+        titleEl.parentNode.insertBefore(badge, titleEl);
+      }
+    });
+  });
+</script>
+</body>
+</html>

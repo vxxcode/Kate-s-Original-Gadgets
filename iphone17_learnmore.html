@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="stylesheet" href="css/kg-shell.css">
+  <!-- Shared runtime: Supabase SDK (pinned), project config, data layer, page shell -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/kg-config.js"></script>
+  <script src="js/kg-core.js"></script>
+  <script src="js/kg-shell.js"></script>
+  <style>
+    :focus-visible { outline: 3px solid #C86D8B; outline-offset: 2px; }
+    button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+    img { max-width: 100%; }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone 17 | Learn More | Kate's Original Gadgets</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+
+    /* Apple-Style Scroll Reveal */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(44px) scale(0.97);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal.is-visible {
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <div id="kg-header"></div>
+
+  <!-- Sections will be added below -->
+<!-- Section 1: iPhone 17 Hero ("Magichromatic.") -->
+  <!-- Section 1: iPhone 17 Hero ("Magichromatic.") -->
+  <section class="relative w-full bg-white text-[#1d1d1f] pt-2 sm:pt-4 pb-14 sm:pb-20 px-6 border-b border-gray-200/80 shadow-[0_10px_25px_-15px_rgba(0,0,0,0.08)] overflow-hidden">
+    <div class="max-w-[1040px] mx-auto">
+
+      <!-- Large Centered iPhone 17 Video -->
+      <div class="flex justify-center -mt-4 sm:-mt-8 -mb-10 sm:-mb-16">
+        <video
+          id="heroVideo17"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          class="w-full max-w-[680px] sm:max-w-[820px] md:max-w-[920px] h-auto block object-contain pointer-events-none select-none"
+        >
+          <source src="iphone17_vid.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- Left-Aligned Apple-Style Title Lockup -->
+      <div class="relative z-10 max-w-[920px] mx-auto text-left">
+        <p class="text-lg sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
+          iPhone 17
+        </p>
+        <h1 class="mt-1 text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.2] pb-3 bg-gradient-to-r from-[#9b8bc6] via-[#7c9fd3] to-[#87b883] bg-clip-text text-transparent inline-block">
+          Magichromatic.
+        </h1>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 2: iPhone 17 Design Editorial Intro -->
+  <!-- Section 2: iPhone 17 Design Editorial Intro -->
+  <section class="relative w-full bg-white text-[#1d1d1f] pt-16 sm:pt-24 pb-12 sm:pb-16 px-6">
+    <div class="max-w-[780px] mx-auto text-center">
+
+      <!-- Eyebrow -->
+      <p class="text-base sm:text-xl font-bold tracking-tight text-[#1d1d1f]">
+        Design.
+      </p>
+
+      <!-- Two-Line Gradient Headline -->
+      <h2 class="mt-2 text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.15] pb-2 bg-gradient-to-r from-[#9b85c1] via-[#8499b5] to-[#84b18e] bg-clip-text text-transparent inline-block">
+        Even more delightful.<br>
+        Even more durable.
+      </h2>
+
+      <!-- Centered & Justified Feature Copy -->
+      <p class="mt-4 sm:mt-5 max-w-[660px] mx-auto text-justify text-sm sm:text-[17px] font-medium text-[#6e6e73] leading-relaxed">
+        Meet the new iPhone 17. Designed with contoured edges, thinner borders, and durable materials like Ceramic Shield 2 on the front, it <strong class="font-semibold text-[#1d1d1f]">looks &mdash; and stays &mdash; beautiful.</strong> You can see and do more of everything you love on a 6.3-inch Super Retina XDR display.<sup class="text-[10px]">4</sup> And enjoy <strong class="font-semibold text-[#1d1d1f]">smoother scrolling and more immersive gaming with ProMotion,</strong> with an adaptive refresh rate up to 120Hz.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- Section 3: iPhone 17 Bento Highlights Grid -->
+  <section class="relative w-full bg-white text-[#1d1d1f] pt-4 sm:pt-6 pb-16 sm:pb-24 px-4 sm:px-6">
+    <div class="max-w-[920px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+
+      <!-- Card 1 (Full-Width): Ceramic Shield 2 & 5-Phone Fan -->
+      <div class="md:col-span-12 rounded-3xl bg-[#f5f5f7] pt-9 sm:pt-11 pb-0 px-6 sm:px-10 flex flex-col items-center justify-between text-center overflow-hidden">
+        <h3 class="text-sm sm:text-base font-semibold tracking-tight text-[#1d1d1f] leading-snug max-w-[440px]">
+          Even more delightful. Even more durable.<br>
+          Ceramic Shield 2 front with 3x better scratch resistance.
+        </h3>
+
+        <div class="mt-7 sm:mt-9 flex items-end justify-center">
+          <img
+            src="iphone17_learnmore1.webp"
+            alt="iPhone 17 five finishes with Ceramic Shield 2"
+            class="w-full max-w-[480px] sm:max-w-[579px] h-auto object-contain block pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Card 2 (Left 50%): 6.3-inch Display with ProMotion -->
+      <div class="md:col-span-6 rounded-3xl bg-[#f5f5f7] pt-9 sm:pt-11 pb-0 px-6 sm:px-8 flex flex-col items-center justify-between text-center min-h-[410px] sm:min-h-[450px] overflow-hidden">
+        <h3 class="text-sm sm:text-base font-semibold tracking-tight text-[#1d1d1f] leading-snug max-w-[300px]">
+          6.3-inch display with ProMotion. Adaptive refresh rates up to 120Hz. Smooth scrolling. Immersive gaming.
+        </h3>
+
+        <div class="mt-7 sm:mt-8 flex items-end justify-center">
+          <img
+            src="iphone17_learnmore2.webp"
+            alt="iPhone 17 6.3-inch ProMotion display"
+            class="w-[240px] sm:w-[275px] h-auto object-contain block pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Card 3 (Right 50%): Five Gorgeous Colors -->
+      <div class="md:col-span-6 rounded-3xl bg-[#f5f5f7] pt-9 sm:pt-11 pb-10 px-6 sm:px-8 flex flex-col items-center justify-between text-center min-h-[410px] sm:min-h-[450px]">
+        <h3 class="text-sm sm:text-base font-semibold tracking-tight text-[#1d1d1f] leading-snug max-w-[230px]">
+          iPhone 17 comes in five gorgeous colors.
+        </h3>
+
+        <div class="my-auto pt-6 flex items-center justify-center">
+          <img
+            src="iphone17_learnmore3.webp"
+            alt="iPhone 17 in Black, White, Mist Blue, Sage, and Lavender"
+            class="w-full max-w-[340px] sm:max-w-[385px] h-auto object-contain block pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Card 4 (Bottom Left ~42%): 18MP Center Stage Front Camera -->
+      <div class="md:col-span-5 rounded-3xl bg-[#f5f5f7] pt-9 sm:pt-11 pb-7 px-6 flex flex-col items-center justify-between text-center min-h-[400px] sm:min-h-[430px] overflow-hidden">
+        <h3 class="text-sm sm:text-base font-semibold tracking-tight text-[#1d1d1f] leading-snug max-w-[240px]">
+          18MP Center Stage front camera. Smarter group selfies. And so much more.
+        </h3>
+
+        <div class="mt-6 flex items-end justify-center">
+          <img
+            src="iphone17_learnmore4.avif"
+            alt="18MP Center Stage front camera selfie on iPhone 17"
+            class="w-[132px] sm:w-[146px] h-auto object-contain block rounded-2xl pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Card 5 (Bottom Right ~58%): 48MP Rear Cameras -->
+      <div class="md:col-span-7 rounded-3xl bg-[#f5f5f7] pt-9 sm:pt-11 pb-0 pr-6 sm:pr-8 pl-0 flex flex-col items-center justify-between text-center min-h-[400px] sm:min-h-[430px] overflow-hidden">
+        <h3 class="text-sm sm:text-base font-semibold tracking-tight text-[#1d1d1f] leading-snug max-w-[260px] pl-6 sm:pl-8">
+          48MP rear cameras. Superstunning shots up close and far away.
+        </h3>
+
+        <div class="mt-7 sm:mt-8 w-full flex items-end justify-start">
+          <img
+            src="iphone17_learnmore5.webp"
+            alt="iPhone 17 48MP dual rear camera system"
+            class="w-full max-w-[470px] sm:max-w-[520px] h-auto object-contain block pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 4: iPhone 17 Tech Specs -->
+  <section id="tech-specs" class="relative w-full bg-white text-gray-900 pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 border-t border-gray-200">
+    <div class="max-w-[960px] mx-auto">
+
+      <!-- Top Model Header & Product Cutout -->
+      <div class="flex flex-col items-center text-center mb-10 sm:mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-3">
+          iPhone 17
+        </h2>
+
+        <!-- Product Image (Sage finish on seamless white canvas) -->
+        <div class="my-2 flex items-center justify-center overflow-hidden">
+          <img
+            src="iphone17_buy1.webp"
+            alt="iPhone 17 Sage"
+            class="w-[220px] sm:w-[260px] h-auto object-contain scale-110 block pointer-events-none select-none"
+          />
+        </div>
+
+        <!-- 5 Finish Color Dots -->
+        <div class="flex items-center justify-center gap-2.5 mt-2 mb-2">
+          <span class="w-3 h-3 rounded-full bg-[#E2D2EA] ring-1 ring-gray-300" title="Lavender"></span>
+          <span class="w-3 h-3 rounded-full bg-[#A3B88C] ring-1 ring-gray-300" title="Sage"></span>
+          <span class="w-3 h-3 rounded-full bg-[#98B4D4] ring-1 ring-gray-300" title="Mist Blue"></span>
+          <span class="w-3 h-3 rounded-full bg-[#F5F5F7] ring-1 ring-gray-300" title="White"></span>
+          <span class="w-3 h-3 rounded-full bg-[#2B2C2E] ring-1 ring-gray-300" title="Black"></span>
+        </div>
+
+        <p class="text-[11px] text-gray-500">
+          Lavender, Sage, Mist Blue, White, Black
+        </p>
+
+        <!-- Persian Pink Buy Pill -->
+        <a
+          href="iphone17_buy.html"
+          class="mt-4 px-6 py-1.5 rounded-full bg-[#F77FBE] hover:bg-[#D65F9E] text-white text-xs font-semibold transition-colors shadow-sm"
+        >
+          Buy
+        </a>
+      </div>
+
+      <!-- 3-Column Tech Specs Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+
+        <!-- Column 1: Display, Design, A19 Chip, Battery -->
+        <div class="rounded-2xl bg-[#f5f5f7] border border-gray-200/80 px-6 py-8 text-center flex flex-col justify-between">
+          <!-- Display -->
+          <div class="pb-6 border-b border-gray-200">
+            <div class="text-2xl sm:text-[26px] font-bold tracking-tight text-gray-900 leading-none">
+              6.3"
+            </div>
+            <p class="text-xs font-semibold text-gray-900 mt-2">Super Retina XDR display</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">ProMotion up to 120Hz</p>
+            <p class="text-[11px] text-gray-500 mt-1">Always-On display &nbsp;·&nbsp; Dynamic Island</p>
+            <p class="text-[11px] text-gray-500 mt-1">Up to 3,000 nits peak outdoor brightness</p>
+          </div>
+
+          <!-- Design & Ceramic Shield 2 -->
+          <div class="py-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900 leading-snug">
+              Aluminum design with color-infused glass back
+            </p>
+            <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+              Ceramic Shield 2 front with 3x better scratch resistance
+            </p>
+          </div>
+
+          <!-- Chip -->
+          <div class="py-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">A19 chip</p>
+            <p class="text-[11px] text-gray-500 mt-1">6-core CPU &nbsp;·&nbsp; 5-core GPU with Neural Accelerators</p>
+          </div>
+
+          <!-- Battery -->
+          <div class="pt-6">
+            <p class="text-xs font-semibold text-gray-900 leading-snug">
+              Up to 30 hours video playback
+            </p>
+            <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+              Up to 50% charge in 20 minutes with 40W adapter or higher
+            </p>
+          </div>
+        </div>
+
+        <!-- Column 2: 48MP Dual Fusion Camera System -->
+        <div class="rounded-2xl bg-[#f5f5f7] border border-gray-200/80 px-6 py-8 text-center flex flex-col justify-between">
+          <div class="pb-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">48MP Dual Fusion camera system</p>
+            <p class="text-[11px] text-gray-500 mt-2">48MP Fusion Main</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">48MP Fusion Ultra Wide with 120° FOV</p>
+            <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+              ƒ/1.6 Main, ƒ/2.2 Ultra Wide aperture
+            </p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Camera Control</p>
+            <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+              Super-high-resolution photos (24MP and 48MP)
+            </p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Latest-generation Photographic Styles</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Dolby Vision up to 4K at 60 fps</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Dual Capture up to 4K at 30 fps</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Spatial photos and videos</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Cinematic mode &amp; Action mode</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">48MP macro photography</p>
+          </div>
+
+          <!-- Optical Zoom -->
+          <div class="pt-6">
+            <p class="text-xs font-semibold text-gray-900">.5x, 1x, 2x</p>
+            <p class="text-[11px] text-gray-500 mt-1">Optical-quality zoom options (4x zoom range)</p>
+          </div>
+        </div>
+
+        <!-- Column 3: 18MP Center Stage Front Camera, Apple Intelligence, Connectivity -->
+        <div class="rounded-2xl bg-[#f5f5f7] border border-gray-200/80 px-6 py-8 text-center flex flex-col justify-between">
+          <!-- Front Camera -->
+          <div class="pb-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">18MP Center Stage front camera</p>
+            <p class="text-[11px] text-gray-500 mt-2">Tap to zoom and rotate for group selfies</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Dual Capture video &amp; Autofocus</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Dolby Vision up to 4K at 60 fps</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Face ID authentication</p>
+          </div>
+
+          <!-- Apple Intelligence -->
+          <div class="py-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">Apple Intelligence</p>
+            <p class="text-[11px] text-gray-500 mt-1">Built-in personal intelligence</p>
+          </div>
+
+          <!-- Emergency SOS & Action Button -->
+          <div class="py-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">Emergency SOS &amp; Action button</p>
+            <p class="text-[11px] text-gray-500 mt-1">Crash Detection &nbsp;·&nbsp; Customizable shortcuts</p>
+          </div>
+
+          <!-- Connectivity -->
+          <div class="pt-6">
+            <p class="text-xs font-semibold text-gray-900">USB-C</p>
+            <p class="text-[11px] text-gray-500 mt-1 leading-snug">
+              Supports charging, DisplayPort, and USB 2 transfers
+            </p>
+            <p class="text-xs font-semibold text-gray-900 mt-3">Superfast 5G &nbsp;·&nbsp; Wi-Fi 7 &amp; Bluetooth 6</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <script>
+    window.addEventListener('load', () => {
+      const vid = document.getElementById('heroVideo17Pro');
+      if (vid) {
+        vid.muted = true;
+        vid.play().catch(() => {});
+      }
+
+      const revealTargets = document.querySelectorAll(
+        'section:not(:first-of-type) .grid > div, #tech-specs > div > div:first-child'
+      );
+
+      revealTargets.forEach((el, index) => {
+        el.classList.add('scroll-reveal');
+        el.style.transitionDelay = `${(index % 3) * 120}ms`;
+      });
+
+      // Wait 1 frame so the browser paints opacity: 0 before observing
+      requestAnimationFrame(() => {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.15,
+            rootMargin: '0px 0px -60px 0px'
+          }
+        );
+
+        revealTargets.forEach((el) => observer.observe(el));
+      });
+    });
+  </script>
+</body>
+</html>

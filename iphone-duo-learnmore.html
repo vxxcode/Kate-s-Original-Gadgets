@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="stylesheet" href="css/kg-shell.css">
+  <!-- Shared runtime: Supabase SDK (pinned), project config, data layer, page shell -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/kg-config.js"></script>
+  <script src="js/kg-core.js"></script>
+  <script src="js/kg-shell.js"></script>
+  <style>
+    :focus-visible { outline: 3px solid #C86D8B; outline-offset: 2px; }
+    button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+    img { max-width: 100%; }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone Duo | Learn More | Kate's Original Gadgets</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar & Zero-Layout-Shift Scroll Reveal -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+
+    /* Zero-layout-shift scroll reveal */
+    .duo-reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .duo-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .duo-3d-stage {
+      perspective: 1400px;
+    }
+
+    .duo-phone-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      height: 380px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+    }
+
+    .duo-wing {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+    }
+
+    .duo-wing img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
+    }
+
+    /* Split Image into Left and Right 3D Panels */
+    .duo-wing-left {
+      clip-path: inset(0 50% 0 0);
+      transform-origin: 50% 50%;
+      animation: foldOpenLeft 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .duo-wing-right {
+      clip-path: inset(0 0 0 50%);
+      transform-origin: 50% 50%;
+      animation: foldOpenRight 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Synchronized 3D Unfold Keyframes */
+    @keyframes foldOpenLeft {
+      0% {
+        opacity: 0;
+        transform: rotateY(65deg) scale(0.85);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+
+    @keyframes foldOpenRight {
+      0% {
+        opacity: 0;
+        transform: rotateY(-65deg) scale(0.85);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+  </style>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+  </style>
+
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <div id="kg-header"></div>
+  <!-- HERO SECTION (EXPANDED VIDEO SHOWCASE) -->
+  <!-- HERO SECTION (FULL-VIEWPORT VIDEO SHOWCASE) -->
+  <section id="heroSectionDuo" class="w-full h-[calc(100dvh-52px)] bg-[#f3f3f5] pt-20 sm:pt-28 pb-0 text-center flex flex-col items-center justify-between overflow-hidden">
+
+    <!-- Apple Title Header -->
+    <div class="shrink-0 px-4 mb-2">
+      <p class="text-base sm:text-lg font-semibold text-gray-800 tracking-tight mb-1">iPhone Duo</p>
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-gray-900 tracking-tight">Hello, hello.</h1>
+    </div>
+
+    <!-- Unfolding Video Showcase Anchored to Bottom Edge -->
+    <div class="flex-1 w-full max-w-[1150px] mx-auto flex items-end justify-center overflow-hidden min-h-0">
+      <video 
+        id="heroVideoDuo"
+        src="iphoneduovid1.mp4" 
+        autoplay 
+        muted 
+        playsinline 
+        class="w-full h-full max-h-full object-contain object-bottom mx-auto block pointer-events-none select-none">
+      </video>
+    </div>
+
+  </section>
+  <!-- 1. COLOR SWITCHER SHOWCASE SECTION -->
+  <section class="py-24 bg-white text-center">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 flex flex-col items-center">
+      
+      <p class="text-xs sm:text-sm font-semibold text-gray-500 mb-3 tracking-wide">
+        Switch from Android to iPhone Duo
+      </p>
+
+      <h2 class="text-4xl sm:text-7xl font-bold tracking-tight text-gray-900 mb-6 max-w-3xl leading-[1.1]">
+        A new iPhone<br class="hidden sm:inline"> enters the fold.
+      </h2>
+
+      <p class="max-w-2xl text-xs sm:text-base text-gray-500 font-normal leading-relaxed mb-12 tracking-tight">
+        Introducing iPhone Duo, the first foldable iPhone. When open, it’s the thinnest iPhone with the largest display ever — 50 percent larger than iPhone 18 Pro Max. And it has an outer display with more than 90 percent of the screen area of iPhone 18 Pro. Through reimagined iOS experiences, it offers unparalleled versatility in all-new poses and orientations. All in a durable, pocketable design. Because it’s an iPhone, it holds its value longer than other smartphones. And switching from Android is easy.
+      </p>
+
+      <!-- Overlapped Color Images -->
+      <div class="grid grid-cols-1 grid-rows-1 w-full max-w-[1050px] mx-auto mb-8 place-items-center">
+        <img 
+          id="duoImgLight" 
+          src="iphoneduo2.jpg" 
+          alt="iPhone Duo Light Finish" 
+          class="col-start-1 row-start-1 w-full h-auto object-contain mx-auto transition-opacity duration-700 ease-in-out opacity-100"
+        />
+        <img 
+          id="duoImgDark" 
+          src="iphoneduo3.jpg" 
+          alt="iPhone Duo Dark Finish" 
+          class="col-start-1 row-start-1 w-full h-auto object-contain mx-auto transition-opacity duration-700 ease-in-out opacity-0"
+        />
+      </div>
+
+      <!-- Color Switcher Dots -->
+      <div class="flex items-center justify-center gap-4">
+        <button 
+          id="dotLight" 
+          onclick="toggleDuoColor('light')" 
+          class="w-4 h-4 rounded-full bg-gray-200 border border-gray-400 ring-2 ring-gray-900 ring-offset-2 transition-all focus:outline-none hover:scale-105" 
+          aria-label="Light Finish">
+        </button>
+        <button 
+          id="dotDark" 
+          onclick="toggleDuoColor('dark')" 
+          class="w-4 h-4 rounded-full bg-gray-900 border border-gray-900 transition-all focus:outline-none hover:scale-105" 
+          aria-label="Dark Finish">
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- APPLE BENTO FEATURE CARDS -->
+  <section class="bg-white select-none" style="padding-top: 48px; padding-bottom: 80px;">
+    <div class="max-w-[1050px] mx-auto px-4 sm:px-6 flex flex-col" style="gap: 20px;">
+      
+      <!-- Card 1: More Ways to iPhone -->
+      <div class="bg-[#f5f5f7] rounded-3xl pt-12 sm:pt-16 px-6 sm:px-12 pb-10 sm:pb-14 text-center flex flex-col items-center">
+        <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-[1.15] mb-10 max-w-xl">
+          More ways to iPhone.<br>
+          Reimagined iOS experiences for<br class="hidden sm:inline">
+          amazing versatility.
+        </h3>
+        <img 
+          src="iphoneduo_learnmore1.webp" 
+          alt="More ways to iPhone Duo" 
+          class="w-full max-w-[680px] h-auto object-contain"
+        />
+      </div>
+
+      <!-- Card 2: Dual-Battery System -->
+      <div class="bg-[#f5f5f7] rounded-3xl overflow-hidden flex flex-col md:flex-row items-center justify-between py-10 sm:py-14 pl-8 sm:pl-14 pr-0">
+        
+        <!-- Left: Text & Battery Specs -->
+        <div class="w-full md:w-5/12 text-left pr-8 md:pr-4 mb-8 md:mb-0">
+          <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-[1.15] mb-8">
+            Dual-battery<br>
+            system.<br>
+            All-day power.
+          </h3>
+
+          <div class="space-y-6">
+            <div>
+              <p class="text-xs sm:text-sm font-medium text-gray-500">Up to</p>
+              <p class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 my-0.5">50% charge</p>
+              <p class="text-xs sm:text-sm text-gray-500 leading-snug">
+                in 20 minutes<br>
+                with fast wired charging
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs sm:text-sm font-medium text-gray-500">Up to</p>
+              <p class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 my-0.5">31 hours</p>
+              <p class="text-xs sm:text-sm text-gray-500 leading-snug max-w-[240px]">
+                of video playback when using the inner display (44 hours when using the outer display)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Flush-Aligned Hand Image -->
+        <div class="w-full md:w-7/12 flex justify-end items-center">
+          <img 
+            src="iphoneduo_learnmore2.webp" 
+            alt="Dual-battery system all-day power" 
+            class="w-full max-w-[460px] h-auto object-contain ml-auto"
+          />
+        </div>
+
+      </div>
+
+      <!-- Row 3: Two Half-Width Cards (Inside max-w-[1050px] = Exact 20px Gap) -->
+      <div class="grid grid-cols-1 md:grid-cols-2" style="gap: 20px;">
+        
+        <!-- Card 3: Titanium Frame & Hinge Cover -->
+        <div class="bg-[#f5f5f7] rounded-3xl pt-12 px-6 sm:px-10 pb-0 text-center flex flex-col justify-between items-center overflow-hidden">
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 leading-[1.15] mb-8">
+            Titanium frame<br>
+            and hinge cover.<br>
+            Beautiful and durable.
+          </h3>
+          <img 
+            src="iphoneduo_learnmore3.avif" 
+            alt="Titanium frame and hinge cover" 
+            class="w-full max-w-[320px] h-auto object-contain mt-auto"
+          />
+        </div>
+
+        <!-- Card 4: Snap It On. Stand It Up. -->
+        <div class="bg-[#f5f5f7] rounded-3xl pt-12 pb-12 text-center flex flex-col justify-between items-center overflow-hidden">
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 leading-[1.15] px-6 sm:px-10 mb-8">
+            Snap it on.<br>
+            Stand it up.
+          </h3>
+          <div class="w-full my-auto">
+            <img 
+              src="iphoneduo_learnmore44.jpg" 
+              alt="Snap it on. Stand it up." 
+              class="w-full h-auto object-contain"
+            />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- IPHONE DUO TECH SPECS -->
+  <section class="bg-white select-none border-t border-gray-200" style="padding-top: 72px; padding-bottom: 96px;">
+    <div class="max-w-[1050px] mx-auto px-4 sm:px-6">
+
+      <!-- Top Product Header -->
+      <div class="text-center flex flex-col items-center pb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-8">iPhone Duo</h2>
+
+        <img 
+          src="iphoneduo.webp" 
+          alt="iPhone Duo" 
+          class="w-full max-w-[260px] h-auto object-contain mb-6"
+        />
+
+        <!-- Finishes -->
+        <div class="flex items-center justify-center gap-2.5 mb-2">
+          <span class="w-3.5 h-3.5 rounded-full bg-[#f2f0e6] border border-gray-300" title="Star White"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-[#2c2d30] border border-gray-400" title="Night Sky"></span>
+        </div>
+        <p class="text-xs text-gray-600 mb-5">Star White, Night Sky</p>
+
+        <a 
+          href="iphone-duo-buy.html" 
+          class="inline-block bg-[#f77fbe] hover:bg-[#e569ad] text-white text-sm font-medium px-5 py-2 rounded-full transition"
+        >
+          Buy
+        </a>
+      </div>
+
+      <!-- Balanced 3-Column Bento Specs Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-3" style="gap: 20px;">
+
+        <!-- COLUMN 1: Display, Design, Chip & Battery -->
+        <div class="bg-[#f5f5f7] rounded-3xl px-7 py-2 flex flex-col justify-between divide-y divide-gray-200 text-center">
+
+          <!-- Display -->
+          <div class="py-8 flex flex-col items-center space-y-2 text-xs sm:text-sm text-gray-700">
+            <div class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-1">7.6&Prime;</div>
+            <p class="font-semibold text-gray-900 max-w-[240px]">7.6-inch Super Retina XDR folding display with nano-texture<sup class="text-[10px]">2</sup></p>
+            <p class="font-semibold text-gray-900 max-w-[240px]">5.4-inch Super Retina XDR outer display<sup class="text-[10px]">2</sup></p>
+            <p>ProMotion technology</p>
+            <p>Always-On display</p>
+            <p>Dynamic Island</p>
+          </div>
+
+          <!-- Design & Durability -->
+          <div class="py-8 flex flex-col items-center space-y-2 text-xs sm:text-sm text-gray-700">
+            <p class="text-sm sm:text-base font-bold text-gray-900 max-w-[240px]">Titanium frame and hinge cover with Ceramic Shield back</p>
+            <p class="max-w-[240px]">Ceramic Shield 2 front, 3x better scratch resistance</p>
+          </div>
+
+          <!-- Chip -->
+          <div class="py-8 flex flex-col items-center space-y-1.5 text-xs sm:text-sm text-gray-700">
+            <p class="text-sm sm:text-base font-bold text-gray-900">A20 Pro chip</p>
+            <p>7-core GPU</p>
+          </div>
+
+          <!-- Battery -->
+          <div class="py-8 flex flex-col items-center space-y-2 text-xs sm:text-sm text-gray-700">
+            <p class="text-sm sm:text-base font-bold text-gray-900 max-w-[240px]">Up to 31 hours video playback when using the inner display</p>
+            <p class="max-w-[240px]">Up to 44 hours video playback when using the outer display</p>
+          </div>
+
+        </div>
+
+        <!-- COLUMN 2: Rear Camera System & Optical Zoom -->
+        <div class="bg-[#f5f5f7] rounded-3xl px-7 py-2 flex flex-col justify-between divide-y divide-gray-200 text-center">
+
+          <!-- Rear Camera System -->
+          <div class="py-8 flex flex-col items-center space-y-2.5 text-xs sm:text-sm text-gray-700 my-auto">
+            <p class="text-sm sm:text-base font-bold text-gray-900">48MP Dual Fusion camera system</p>
+            <p>48MP Fusion Main</p>
+            <p>48MP Fusion Ultra Wide</p>
+            <p>Super-high-resolution photos (24MP and 48MP)</p>
+            <p>Smart Take</p>
+            <p>Duo Preview</p>
+            <p>Photographic Styles 3</p>
+            <p>Dolby Vision up to 4K at 120 fps</p>
+            <p>Smart focus tracking</p>
+            <p>Cinematic mode effects from video</p>
+            <p>Improved low-light video</p>
+            <p class="max-w-[240px]">Next-generation portraits with Focus and Depth Control</p>
+            <p>Macro photography</p>
+          </div>
+
+          <!-- Optical Zoom -->
+          <div class="py-8 flex flex-col items-center space-y-1.5 text-xs sm:text-sm text-gray-700">
+            <p class="text-sm sm:text-base font-bold text-gray-900">.5x, 1x, 2x</p>
+            <p>Optical zoom options</p>
+          </div>
+
+        </div>
+
+        <!-- COLUMN 3: Front Camera, Apple Intelligence, Safety & Connectivity -->
+        <div class="bg-[#f5f5f7] rounded-3xl px-7 py-2 flex flex-col justify-between divide-y divide-gray-200 text-center">
+
+          <!-- Front Camera -->
+          <div class="py-8 flex flex-col items-center space-y-2 text-xs sm:text-sm text-gray-700">
+            <p class="text-sm sm:text-base font-bold text-gray-900">12MP Center Stage front camera</p>
+            <p>Tap to zoom and rotate</p>
+            <p>Center Stage for photos and video calls</p>
+            <p>Ultra-stabilized video</p>
+            <p>Dual Capture</p>
+            <p>Under-display FaceTime camera</p>
+          </div>
+
+          <!-- Apple Intelligence -->
+          <div class="py-8 flex flex-col items-center space-y-1.5 text-xs sm:text-sm text-gray-700">
+            <p class="text-sm sm:text-base font-bold text-gray-900">Apple Intelligence</p>
+            <p>Siri AI</p>
+          </div>
+
+          <!-- Safety -->
+          <div class="py-8 flex flex-col items-center space-y-1.5 text-xs sm:text-sm text-gray-700">
+            <p class="text-sm sm:text-base font-bold text-gray-900">Emergency SOS</p>
+            <p>Crash Detection</p>
+          </div>
+
+          <!-- Connector & Cellular -->
+          <div class="py-8 flex flex-col items-center space-y-5 text-xs sm:text-sm text-gray-700">
+            <div class="flex flex-col items-center space-y-1">
+              <p class="text-sm sm:text-base font-bold text-gray-900">USB-C</p>
+              <p class="max-w-[230px]">Supports USB 3 for up to 20x faster transfers</p>
+            </div>
+
+            <div class="flex flex-col items-center space-y-1 pt-2">
+              <p class="text-sm sm:text-base font-bold text-gray-900">Superfast 5G cellular</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COLOR SWITCHER & SCROLL REVEAL SCRIPTS -->
+  <script>
+    function toggleDuoColor(selectedColor) {
+      const lightImg = document.getElementById('duoImgLight');
+      const darkImg = document.getElementById('duoImgDark');
+      const lightDot = document.getElementById('dotLight');
+      const darkDot = document.getElementById('dotDark');
+
+      if (selectedColor === 'light') {
+        lightImg.classList.replace('opacity-0', 'opacity-100');
+        darkImg.classList.replace('opacity-100', 'opacity-0');
+        lightDot.classList.add('ring-2', 'ring-gray-900', 'ring-offset-2');
+        darkDot.classList.remove('ring-2', 'ring-gray-900', 'ring-offset-2');
+      } else {
+        darkImg.classList.replace('opacity-0', 'opacity-100');
+        lightImg.classList.replace('opacity-100', 'opacity-0');
+        darkDot.classList.add('ring-2', 'ring-gray-900', 'ring-offset-2');
+        lightDot.classList.remove('ring-2', 'ring-gray-900', 'ring-offset-2');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = Array.from(document.querySelectorAll('section'));
+      const targets = [];
+
+      // Start at index 1 to leave the top "Hello, hello." video hero untouched
+      sections.slice(1).forEach(sec => {
+        const bentoCards = sec.querySelectorAll('.rounded-3xl');
+        if (bentoCards.length > 0) {
+          const headerBlock = sec.querySelector('.text-center.flex.flex-col.items-center.pb-12');
+          if (headerBlock) targets.push(headerBlock);
+
+          bentoCards.forEach((card, i) => {
+            if (card.parentElement.classList.contains('grid')) {
+              card.style.transitionDelay = `${(i % 3) * 120}ms`;
+            }
+            targets.push(card);
+          });
+        } else {
+          targets.push(sec);
+        }
+      });
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      targets.forEach(el => {
+        el.classList.add('duo-reveal');
+        observer.observe(el);
+      });
+    });
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="bg-white py-12 border-t border-gray-100 text-center text-xs text-gray-500">
+    © 2026 Kate's Gadget. All rights reserved. Apple aesthetic design tribute.
+  </footer>
+
+</body>
+</html>

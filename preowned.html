@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="stylesheet" href="css/kg-shell.css">
+  <!-- Shared runtime: Supabase SDK (pinned), project config, data layer, page shell -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/kg-config.js"></script>
+  <script src="js/kg-core.js"></script>
+  <script src="js/kg-shell.js"></script>
+  <style>
+    :focus-visible { outline: 3px solid #C86D8B; outline-offset: 2px; }
+    button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+    img { max-width: 100%; }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Owned iPhones | Kate's Original Gadgets</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <div id="kg-header"></div>
+
+  <!-- SUBTLE APPLE-STYLE PAGE HEADER -->
+  <section class="w-full bg-[#FFF5F9] border-b border-pinktheme-200/70 py-10 text-center px-4">
+    <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#D65F9E] bg-white border border-pinktheme-200 px-3.5 py-1 rounded-full mb-3">
+      Certified 100% Authentic &bull; Store Warranty
+    </span>
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight">iPhone Pre-Owned</h1>
+    <p class="text-gray-600 text-xs sm:text-base max-w-2xl mx-auto mt-2">
+      Factory unlocked, 85%+ battery health guaranteed, and fully inspected by Kate's Gadget technicians.
+    </p>
+  </section>
+
+  <!-- ================= MAIN CONTENT (POWER MAC CENTER STYLE) ================= -->
+  <main class="w-full bg-white flex-1 py-4">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white">
+
+      <!-- 1. iPhone 16 Pro Max (Large Pro Max Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 16 Pro Max</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Largest 6.9-inch Super Retina XDR display. Grade 5 Titanium. Camera Control.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 16 Pro Max (512GB) – Starts at &#8369;64,990.</p>
+            <p>iPhone 16 Pro Max (256GB) – Starts at &#8369;58,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 16 Pro Max', '6.9-inch Super Retina XDR ProMotion display, A18 Pro chip, 48MP Fusion + 48MP Ultra Wide + 5x Telephoto camera, Camera Control button, up to 33 hours video playback.', '₱58,990 – ₱64,990')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=preowned-16-pro&variant=max&condition=preowned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[360px] h-[380px] sm:h-[420px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-4">
+          <img src="iphone16pro_natural.jpg" alt="iPhone 16 Pro Max Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 2. iPhone 16 Pro (Compact Pro Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 16 Pro</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Hello, Apple Intelligence. Camera Control. Grade 5 Titanium.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 16 Pro (256GB) – Starts at &#8369;55,990.</p>
+            <p>iPhone 16 Pro (128GB) – Starts at &#8369;52,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 16 Pro', '6.3-inch Super Retina XDR ProMotion display, A18 Pro chip, 48MP Fusion + 48MP Ultra Wide + 5x Telephoto camera, Camera Control button, USB-C USB 3.', '₱52,990 – ₱55,990')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=preowned-16-pro&condition=preowned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone16pro_natural.jpg" alt="iPhone 16 Pro Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 3. iPhone 16 & 16 Plus -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 16</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Built for Apple Intelligence. Action button and Camera Control.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 16 Plus – Starts at &#8369;42,990.</p>
+            <p>iPhone 16 – Starts at &#8369;38,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 16 & 16 Plus', '6.1-inch / 6.7-inch Super Retina XDR display, A18 chip, 48MP Fusion camera with 2x Optical Telephoto, Spatial photos & video, Action button, USB-C.', '₱38,990 – ₱42,990')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=preowned-16&condition=preowned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone16_buy1.webp" alt="iPhone 16 Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 4. iPhone 15 Pro Max (Large Pro Max Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 15 Pro Max</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">6.7-inch Titanium powerhouse with exclusive 5x Telephoto zoom.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 15 Pro Max (512GB) – Starts at &#8369;47,999.</p>
+            <p>iPhone 15 Pro Max (256GB) – Starts at &#8369;42,999.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 15 Pro Max', '6.7-inch Super Retina XDR ProMotion display, A17 Pro chip, Aerospace-grade Titanium design, 48MP Main + 5x Optical Telephoto camera, Action button, USB-C.', '₱42,999 – ₱47,999')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=preowned-15-pro&variant=max&condition=preowned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[360px] h-[380px] sm:h-[420px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-4">
+          <img src="15pro.jpg" alt="iPhone 15 Pro Max Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 5. iPhone 15 Pro (Compact Pro Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 15 Pro</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Titanium. So strong. So light. So Pro.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 15 Pro (256GB) – Starts at &#8369;41,990.</p>
+            <p>iPhone 15 Pro (128GB) – Starts at &#8369;39,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 15 Pro', '6.1-inch Super Retina XDR ProMotion display, A17 Pro chip, Aerospace-grade Titanium design, 48MP Main camera, Action button, USB-C.', '₱39,990 – ₱41,990')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=preowned-15-pro&condition=preowned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="15pro.jpg" alt="iPhone 15 Pro Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 6. iPhone 15 & 15 Plus -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 15</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Dynamic Island. 48MP Main camera. Color-infused glass and USB-C.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 15 Plus – Starts at &#8369;34,990.</p>
+            <p>iPhone 15 – Starts at &#8369;31,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 15 & 15 Plus', '6.1-inch / 6.7-inch Super Retina XDR display with Dynamic Island, A16 Bionic chip, 48MP Main camera with 2x Telephoto, USB-C connector.', '₱31,990 – ₱34,990')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=preowned-15&condition=preowned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone15_pink.webp" alt="iPhone 15 Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 7. iPhone 14 Pro Max (Large Pro Max Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 14 Pro Max</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Expansive 6.7-inch Always-On ProMotion display. Dynamic Island.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 14 Pro Max (256GB) – Starts at &#8369;39,999.</p>
+            <p>iPhone 14 Pro Max (128GB) – Starts at &#8369;36,999.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 14 Pro Max', '6.7-inch Super Retina XDR Always-On display with Dynamic Island, A16 Bionic chip, 48MP Pro camera system, up to 29 hours video playback.', '₱36,999 – ₱39,999')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=preowned-14-pro&variant=max&condition=preowned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[360px] h-[380px] sm:h-[420px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-4">
+          <img src="14pro.jpg" alt="iPhone 14 Pro Max Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 8. iPhone 14 Pro (Compact Pro Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 14 Pro</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Pro camera system. Dynamic Island.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 14 Pro (256GB) – Starts at &#8369;34,999.</p>
+            <p>iPhone 14 Pro (128GB) – Starts at &#8369;32,999.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 14 Pro', '6.1-inch Super Retina XDR Always-On display with Dynamic Island, A16 Bionic chip, 48MP Pro camera system, Surgical-grade stainless steel.', '₱32,999 – ₱34,999')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=preowned-14-pro&condition=preowned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="14pro.jpg" alt="iPhone 14 Pro Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 9. iPhone 14 & 14 Plus -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 14</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Big and bigger. Super-fast 5G and all-day battery life.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 14 Plus – Starts at &#8369;27,990.</p>
+            <p>iPhone 14 – Starts at &#8369;24,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 14 & 14 Plus', '6.1-inch / 6.7-inch Super Retina XDR display, A15 Bionic chip with 5-core GPU, Dual-camera system with Action mode and Photonic Engine.', '₱24,990 – ₱27,990')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=preowned-14&condition=preowned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone14_blue.webp" alt="iPhone 14 Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 10. iPhone 13 Pro Max (Large Pro Max Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 13 Pro Max</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">6.7-inch 120Hz ProMotion display. Macro photography and all-day endurance.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 13 Pro Max (256GB) – Starts at &#8369;32,490.</p>
+            <p>iPhone 13 Pro Max (128GB) – Starts at &#8369;29,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 13 Pro Max', '6.7-inch Super Retina XDR display with 120Hz ProMotion, A15 Bionic chip, Pro 12MP camera system with Macro photography and 3x Optical zoom.', '₱29,990 – ₱32,490')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=13-pro&variant=max&condition=pre-owned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[360px] h-[380px] sm:h-[420px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-4">
+          <img src="iphone13pro_blue.jpg" alt="iPhone 13 Pro Max Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 11. iPhone 13 Pro (Compact Pro Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 13 Pro</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Oh. So. Pro. 120Hz ProMotion display and Cinematic mode.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 13 Pro (256GB) – Starts at &#8369;28,490.</p>
+            <p>iPhone 13 Pro (128GB) – Starts at &#8369;26,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 13 Pro', '6.1-inch Super Retina XDR display with 120Hz ProMotion, A15 Bionic chip, Pro 12MP camera system with Macro photography and 3x Optical zoom.', '₱26,990 – ₱28,490')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=13-pro&condition=pre-owned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone13pro_blue.jpg" alt="iPhone 13 Pro Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 12. iPhone 13 -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 13</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Your new superpower. Diagonal dual-camera system and A15 Bionic.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 13 (256GB) – Starts at &#8369;23,990.</p>
+            <p>iPhone 13 (128GB) – Starts at &#8369;21,490.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 13', '6.1-inch Super Retina XDR OLED display, A15 Bionic chip, Advanced dual 12MP camera system with Sensor-shift optical image stabilization and Photographic Styles.', '₱21,490 – ₱23,990')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=13&condition=pre-owned"  class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone13_blue.jpg" alt="iPhone 13 Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 13. iPhone 12 Pro Max (Large Pro Max Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 12 Pro Max</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">6.7-inch Super Retina XDR display. Sensor-shift stabilization and LiDAR.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 12 Pro Max (256GB) – Starts at &#8369;25,990.</p>
+            <p>iPhone 12 Pro Max (128GB) – Starts at &#8369;23,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 12 Pro Max', '6.7-inch Super Retina XDR display, A14 Bionic chip, Pro 12MP triple-camera system with 2.5x Optical zoom, Sensor-shift OIS, and LiDAR Scanner.', '₱23,990 – ₱25,990')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=12-pro&variant=max&condition=pre-owned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[360px] h-[380px] sm:h-[420px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-4">
+          <img src="iphone12pro_blue.jpg" alt="iPhone 12 Pro Max Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 14. iPhone 12 Pro (Compact Pro Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 12 Pro</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">It's a leap year. LiDAR Scanner and ProRAW photography.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 12 Pro (256GB) – Starts at &#8369;22,490.</p>
+            <p>iPhone 12 Pro (128GB) – Starts at &#8369;20,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 12 Pro', '6.1-inch Super Retina XDR display, A14 Bionic chip, Pro 12MP triple-camera system with LiDAR Scanner for Night mode portraits, MagSafe.', '₱20,990 – ₱22,490')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=12-pro&condition=pre-owned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone12pro_blue.jpg" alt="iPhone 12 Pro Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 15. iPhone 12 -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 12</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Blast past fast. Edge-to-edge OLED display and Ceramic Shield.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 12 (128GB) – Starts at &#8369;18,490.</p>
+            <p>iPhone 12 (64GB) – Starts at &#8369;16,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 12', '6.1-inch Super Retina XDR OLED display, A14 Bionic chip, 5G capable, Dual 12MP Ultra Wide and Wide cameras with Night mode on all cameras.', '₱16,990 – ₱18,490')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=12&condition=pre-owned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone12_purple.jpg" alt="iPhone 12 Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 16. iPhone 11 Pro Max (Large Pro Max Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 11 Pro Max</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">6.5-inch Super Retina XDR OLED display. Triple-camera system.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 11 Pro Max (256GB) – Starts at &#8369;20,490.</p>
+            <p>iPhone 11 Pro Max (64GB) – Starts at &#8369;18,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 11 Pro Max', '6.5-inch Super Retina XDR OLED display, A13 Bionic chip, Triple 12MP Ultra Wide, Wide, and Telephoto cameras with 4K 60fps video.', '₱18,990 – ₱20,490')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=11-pro&variant=max&condition=pre-owned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[360px] h-[380px] sm:h-[420px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-4">
+          <img src="iphone11pro_green.jpg" alt="iPhone 11 Pro Max Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 17. iPhone 11 Pro (Compact Pro Scale) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 11 Pro</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Pro cameras. Pro display. Pro performance.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 11 Pro (256GB) – Starts at &#8369;17,990.</p>
+            <p>iPhone 11 Pro (64GB) – Starts at &#8369;16,490.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 11 Pro', '5.8-inch Super Retina XDR OLED display, A13 Bionic chip, Triple 12MP Ultra Wide, Wide, and Telephoto cameras with 4K 60fps video.', '₱16,490 – ₱17,990')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=11-pro&condition=pre-owned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone11pro_green.jpg" alt="iPhone 11 Pro Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 18. iPhone 11 -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12 border-b border-gray-200">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone 11</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Just the right amount of everything. Ultra Wide camera and Night mode.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone 11 (128GB) – Starts at &#8369;14,490.</p>
+            <p>iPhone 11 (64GB) – Starts at &#8369;12,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone 11', '6.1-inch Liquid Retina HD display, A13 Bionic chip, Dual 12MP Ultra Wide and Wide cameras with Night mode and Slofies, Face ID.', '₱12,990 – ₱14,490')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=11&condition=pre-owned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphone11_purple.jpg" alt="iPhone 11 Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <!-- 19. iPhone XR -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-12">
+        <div class="w-full md:w-1/2 flex flex-col items-start text-left pl-2 md:pl-8">
+          <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider mb-2">Pre-Owned</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">iPhone XR</h2>
+          <p class="text-gray-600 text-sm sm:text-base font-normal mb-2">Brilliant. In every way. Liquid Retina display and Face ID.</p>
+          <div class="text-gray-500 text-xs sm:text-sm space-y-0.5 mb-6">
+            <p>iPhone XR (128GB) – Starts at &#8369;11,490.</p>
+            <p>iPhone XR (64GB) – Starts at &#8369;9,990.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <button onclick="openPreownedInfo('iPhone XR', '6.1-inch Liquid Retina HD display, A12 Bionic chip with Next-generation Neural Engine, 12MP Wide camera with Portrait mode and Smart HDR, Face ID.', '₱9,990 – ₱11,490')" class="text-[#F77FBE] hover:underline text-sm font-medium flex items-center gap-1 transition">
+              Learn More <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <a href="product_buy.html?model=xr&condition=pre-owned" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium shadow-sm transition">
+              Buy now
+            </a>
+          </div>
+        </div>
+        <div class="w-full md:w-[320px] h-[340px] sm:h-[380px] bg-[#F5F5F7] rounded-3xl flex items-center justify-center p-6">
+          <img src="iphonexr_blue.jpg" alt="iPhone XR Pre-Owned" class="max-h-full w-auto object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- LEARN MORE QUICK SPECS MODAL -->
+  <div id="preownedModal" onclick="if(event.target===this)closePreownedInfo()" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-pinktheme-200 p-6 sm:p-8 relative">
+      <button onclick="closePreownedInfo()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-pinktheme-100 hover:bg-pinktheme-200 text-pinktheme-800 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="text-xs font-bold text-[#F77FBE] uppercase tracking-wider">Certified Pre-Owned</span>
+      <h3 id="pmTitle" class="text-2xl font-extrabold text-gray-900 mt-1 mb-3">iPhone</h3>
+      <p id="pmSpecs" class="text-sm text-gray-600 leading-relaxed mb-4"></p>
+      <div class="bg-[#FFF5F9] border border-pinktheme-200 rounded-2xl p-4 mb-6 text-xs text-pinktheme-900 space-y-1.5">
+        <p class="font-bold">What's Included with Every Pre-Owned Unit:</p>
+        <p>&bull; Guaranteed 85%+ Battery Health (100% Original Parts)</p>
+        <p>&bull; Factory Unlocked (Openline to all networks)</p>
+        <p>&bull; 30-Day Kate's Gadget Replacement Warranty &amp; Free Box/Cable</p>
+        <p class="pt-1 font-extrabold text-sm text-[#D65F9E]">Price Range: <span id="pmPrice"></span></p>
+      </div>
+      <div class="flex justify-end gap-3">
+        <button onclick="closePreownedInfo()" class="px-5 py-2.5 rounded-full border border-gray-200 text-gray-700 text-xs font-bold hover:bg-gray-50">Close</button>
+        <a href="shop_all.html" class="px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-xs font-bold shadow-sm">Browse All Models</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER INFO SECTION ================= -->
+  <footer class="bg-[#FFF5F8] border-t border-pinktheme-200/80 pt-10 pb-6 text-pinktheme-900">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-pinktheme-200/60">
+
+        <!-- Column 1: Brand & About -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-pinktheme-700 text-lg">🌸</span>
+            <h4 class="font-extrabold text-sm text-pinktheme-900">Kate's Original Gadgets</h4>
+          </div>
+          <p class="text-xs text-pinktheme-800/80 leading-relaxed">
+            Your trusted gadget store, now with full store pickup and delivery nationwide! Authentic smartphones, audio gear, and tech accessories with store warranty.
+          </p>
+        </div>
+
+        <!-- Column 2: Store Locations -->
+        <div class="space-y-2">
+          <h4 class="font-extrabold text-xs uppercase tracking-wider text-pinktheme-900">Store Locations</h4>
+          <ul class="text-xs text-pinktheme-800/80 space-y-1.5">
+            <li>Greenhills Shopping Center, San Juan</li>
+            <li>SM Megamall Cyberzone, Mandaluyong</li>
+            <li>SM Lanang Premier, Davao City</li>
+            <li>Nationwide Same-Day &amp; Express Delivery</li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Quick Links -->
+        <div class="space-y-2">
+          <h4 class="font-extrabold text-xs uppercase tracking-wider text-pinktheme-900">Shop &amp; Support</h4>
+          <ul class="text-xs text-pinktheme-800/80 space-y-1.5">
+            <li><a href="shop_all.html" class="hover:text-pinktheme-600 transition">Shop All iPhones</a></li>
+            <li><a href="preowned.html" class="hover:text-pinktheme-600 transition">iPhone Pre-Owned</a></li>
+            <li><a href="support.html" class="hover:text-pinktheme-600 transition">Warranty &amp; Support</a></li>
+            <li><a href="about.html" class="hover:text-pinktheme-600 transition">About Kate's Gadget</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Customer Care -->
+        <div class="space-y-2">
+          <h4 class="font-extrabold text-xs uppercase tracking-wider text-pinktheme-900">Customer Care</h4>
+          <p class="text-xs text-pinktheme-800/80">Open Daily: 10:00 AM – 9:00 PM</p>
+          <p class="text-xs text-pinktheme-800/80">Email: support@katesgadgets.ph</p>
+        </div>
+
+      </div>
+
+      <div class="pt-6 text-center text-xs text-pinktheme-800/70">
+        &copy; 2026 Kate's Gadget. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL & CART BADGE SCRIPT -->
+  <script>
+    function openPreownedInfo(title, specs, price) {
+      document.getElementById('pmTitle').textContent = title;
+      document.getElementById('pmSpecs').textContent = specs;
+      document.getElementById('pmPrice').textContent = price;
+      document.getElementById('preownedModal').classList.remove('hidden');
+    }
+
+    function closePreownedInfo() {
+      document.getElementById('preownedModal').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const count = KG.cart.count();
+        const badge = document.getElementById('cartBadge');
+        if (badge) badge.textContent = count;
+      } catch (e) {}
+    });
+  </script>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const PREOWNED_ROUTES = {
+      "iphone 16 pro max": "product_buy.html?model=preowned-16-pro&variant=max",
+      "iphone 16 pro":     "product_buy.html?model=preowned-16-pro",
+      "iphone 16":         "product_buy.html?model=preowned-16",
+      "iphone 15 pro max": "product_buy.html?model=preowned-15-pro&variant=max",
+      "iphone 15 pro":     "product_buy.html?model=preowned-15-pro",
+      "iphone 15":         "product_buy.html?model=preowned-15",
+      "iphone 14 pro max": "product_buy.html?model=preowned-14-pro&variant=max",
+      "iphone 14 pro":     "product_buy.html?model=preowned-14-pro",
+      "iphone 14":         "product_buy.html?model=preowned-14",
+      "iphone 13 pro max": "product_buy.html?model=13-pro&variant=max&condition=preowned",
+      "iphone 13 pro": "product_buy.html?model=13-pro&condition=preowned",
+      "iphone 13": "product_buy.html?model=13&condition=preowned",
+      "iphone 12 pro max": "product_buy.html?model=12-pro&variant=max&condition=preowned",
+      "iphone 12 pro": "product_buy.html?model=12-pro&condition=preowned",
+      "iphone 12": "product_buy.html?model=12&condition=preowned",
+      "iphone 11 pro max": "product_buy.html?model=11-pro&variant=max&condition=preowned",
+      "iphone 11 pro": "product_buy.html?model=11-pro&condition=preowned",
+      "iphone 11": "product_buy.html?model=11&condition=preowned",
+      "iphone xr": "product_buy.html?model=xr&condition=preowned"
+    };
+
+    // Match each product showcase block by its heading (h2/h3) and update Buy now & Learn More links
+    document.querySelectorAll("section, article, div").forEach((block) => {
+      const heading = block.querySelector("h2, h3");
+      if (!heading) return;
+
+      const modelName = heading.textContent.trim().toLowerCase();
+      const targetUrl = PREOWNED_ROUTES[modelName];
+      if (!targetUrl) return;
+
+      // Only apply if this block is an individual product row (not a wrapper containing multiple headings)
+      if (block.querySelectorAll("h2, h3").length !== 1) return;
+
+      block.querySelectorAll("a[href]").forEach((link) => {
+        const label = link.textContent.trim().toLowerCase();
+        if (label.includes("buy")) {
+          link.setAttribute("href", targetUrl);
+        } else if (label.includes("learn more")) {
+          link.setAttribute("href", "#preownedModal");
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const text = block.innerText || modelName;
+            const priceText = (text.match(/₱\s?[\d,]+(?:\.\d{2})?/) || [""])[0];
+            openPreownedInfo(heading.textContent.trim(), text, priceText);
+          });
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

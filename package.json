@@ -1,0 +1,13 @@
+{
+  "name": "kates-original-gadgets",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Kate's Original Gadgets storefront + admin dashboard on Supabase (static site, no build step).",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "config": "node scripts/build-config.mjs",
+    "dev": "node scripts/build-config.mjs --optional && node scripts/serve.mjs",
+    "check": "node scripts/check-site.mjs"
+  }
+}

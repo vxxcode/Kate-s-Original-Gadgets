@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="stylesheet" href="css/kg-shell.css">
+  <!-- Shared runtime: Supabase SDK (pinned), project config, data layer, page shell -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/kg-config.js"></script>
+  <script src="js/kg-core.js"></script>
+  <script src="js/kg-shell.js"></script>
+  <style>
+    :focus-visible { outline: 3px solid #C86D8B; outline-offset: 2px; }
+    button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+    img { max-width: 100%; }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone 16 | Learn More | Kate's Original Gadgets</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+    /* Apple-Style Scroll Reveal */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.985);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <div id="kg-header"></div>
+
+  <!-- Section 1: iPhone 16 Hero Video -->
+  <!-- Section 1: iPhone 16 Hero Video -->
+  <!-- Section 1: iPhone 16 Hero Video -->
+  <!-- Section 1: iPhone 16 Hero Video -->
+  <!-- Section 1: iPhone 16 Hero Video -->
+  <!-- Section 1: iPhone 16 Hero Video -->
+ <!-- Section 1: iPhone 16 Full-Viewport Hero Video -->
+  <section id="heroSection16" class="relative w-full h-[calc(100dvh-52px)] bg-gradient-to-b from-[#142158] via-[#3253a8] to-[#d4e6ff] overflow-hidden p-0 m-0 flex items-center justify-center">
+    <div class="relative w-full h-full flex items-center justify-center">
+      <video
+        id="heroVideo16"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="iphone16_buy1.webp"
+        class="w-full h-full object-cover object-center block pointer-events-none select-none"
+      >
+        <source src="iphone16_vidd.mp4" type="video/mp4">
+      </video>
+
+      <!-- Subtle Left & Right Edge Feathering (if video aspect ratio is narrower on ultra-wide monitors) -->
+      <div
+        aria-hidden="true"
+        style="-webkit-mask-image: linear-gradient(to right, black 10%, transparent 100%); mask-image: linear-gradient(to right, black 10%, transparent 100%);"
+        class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-b from-[#142158] via-[#3253a8] to-[#d4e6ff] opacity-60"
+      ></div>
+      <div
+        aria-hidden="true"
+        style="-webkit-mask-image: linear-gradient(to left, black 10%, transparent 100%); mask-image: linear-gradient(to left, black 10%, transparent 100%);"
+        class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-b from-[#142158] via-[#3253a8] to-[#d4e6ff] opacity-60"
+      ></div>
+    </div>
+  </section>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const vid = document.getElementById('heroVideo16');
+      if (vid) {
+        vid.muted = true;
+        vid.play().catch(() => {});
+      }
+    });
+  </script>
+<!-- Section 2: iPhone 16 Bento Feature Grid -->
+  <section class="relative w-full bg-[#f5f5f7] text-gray-900 py-14 sm:py-20 px-4 sm:px-6">
+    <div class="max-w-[920px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+
+      <!-- Top Left Card: Durable, Colorful Design -->
+      <div class="rounded-3xl bg-white border border-gray-200/60 pt-9 sm:pt-11 pb-8 px-6 flex flex-col items-center justify-between text-center min-h-[390px] sm:min-h-[420px] shadow-2xs">
+        <h2 class="text-base sm:text-lg font-bold tracking-tight text-gray-900 leading-snug max-w-[260px]">
+          <span class="bg-gradient-to-r from-[#8b5cf6] via-[#c06c9b] to-[#d9778b] bg-clip-text text-transparent">
+            Durable, colorful design.
+          </span><br>
+          Who says beauty isn’t meant to last?
+        </h2>
+
+        <div class="my-auto pt-6 flex items-center justify-center">
+          <img
+            src="iphone16_learnmore1.avif"
+            alt="iPhone 16 five color finishes"
+            class="w-[240px] sm:w-[265px] h-auto object-contain block pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Top Right Card: Display Sizes (6.7" & 6.1") -->
+      <div class="rounded-3xl bg-white border border-gray-200/60 pt-9 sm:pt-11 pb-0 px-6 flex flex-col items-center justify-between min-h-[390px] sm:min-h-[420px] overflow-hidden shadow-2xs">
+        <!-- Staggered Size Callouts -->
+        <div class="w-full max-w-[270px] flex items-start justify-between px-2">
+          <div class="text-center">
+            <p class="text-xs font-bold text-gray-900">iPhone 16 Plus</p>
+            <p class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#4c72b8] leading-tight mt-0.5">
+              6.7″
+            </p>
+          </div>
+          <div class="text-center mt-5 sm:mt-6">
+            <p class="text-xs font-bold text-gray-900">iPhone 16</p>
+            <p class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#4c72b8] leading-tight mt-0.5">
+              6.1″
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom-Flush Display Comparison Cutout -->
+        <div class="mt-4 w-full max-w-[270px] flex items-end justify-start">
+          <img
+            src="iphone16_learnmore2.avif"
+            alt="iPhone 16 Plus 6.7 inch and iPhone 16 6.1 inch"
+            class="w-[230px] sm:w-[249px] h-auto object-contain block rounded-t-xl pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Bottom Full-Width Card: Camera Control -->
+      <div class="md:col-span-2 rounded-3xl bg-white border border-gray-200/60 pt-8 sm:pt-10 pb-0 px-7 sm:px-10 flex flex-col justify-between overflow-hidden shadow-2xs">
+        <h2 class="text-base sm:text-lg font-bold tracking-tight text-gray-900 leading-snug max-w-[310px]">
+          <span class="text-[#5677c5]">Camera Control.</span> Get the perfect photo. While barely lifting a finger.
+        </h2>
+
+        <div class="mt-6 sm:mt-8 flex items-end justify-center">
+          <img
+            src="iphone16_learnmore3.webp"
+            alt="Hands using Camera Control on iPhone 16"
+            class="w-full max-w-[540px] sm:max-w-[600px] h-auto object-contain block pointer-events-none select-none"
+          />
+        </div>
+      </div>
+      <!-- Card 4 (Full-Width): Battery Life -->
+      <div class="md:col-span-2 rounded-3xl bg-white border border-gray-200/60 py-9 sm:py-11 px-6 sm:px-10 flex flex-col items-center justify-between text-center shadow-2xs">
+        <h2 class="text-base sm:text-lg font-bold tracking-tight text-[#5677c5]">
+          A big boost in battery life.
+        </h2>
+
+        <div class="my-6 sm:my-8 flex items-center justify-center">
+          <img
+            src="iphone16_learnmore4.webp"
+            onerror="this.onerror=null; this.src='iphone16_learnmore4.webp';"
+            alt="iPhone 16 video playback battery life"
+            class="w-full max-w-[420px] sm:max-w-[466px] h-auto object-contain block pointer-events-none select-none"
+          />
+        </div>
+
+        <p class="text-xs sm:text-sm font-bold text-gray-900 leading-snug max-w-[340px]">
+          Up to <span class="text-[#5677c5]">27 hours</span> video playback on iPhone 16 Plus and up to <span class="text-[#5677c5]">22 hours</span> video playback on iPhone 16.<sup class="text-[9px] font-normal"></sup>
+        </p>
+      </div>
+
+      <!-- Card 5 (Left): A18 Chip -->
+      <div class="rounded-3xl bg-white border border-gray-200/60 pt-9 sm:pt-11 pb-10 px-6 flex flex-col items-center justify-between text-center min-h-[380px] sm:min-h-[410px] shadow-2xs">
+        <h2 class="text-base sm:text-lg font-bold tracking-tight text-gray-900 leading-snug">
+          <span class="text-[#5677c5]">A18 chip.</span><br>
+          Superfast. Supersmart.
+        </h2>
+
+        <div class="my-auto pt-6 flex items-center justify-center">
+          <img
+            src="iphone16_learnmore5.avif"
+            alt="Apple A18 chip"
+            class="w-[165px] sm:w-[182px] h-auto object-contain block rounded-2xl shadow-md pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Card 6 (Right): Action Button -->
+      <div class="rounded-3xl bg-white border border-gray-200/60 pt-9 sm:pt-11 pb-0 px-6 flex flex-col items-center justify-between text-center min-h-[380px] sm:min-h-[410px] overflow-hidden shadow-2xs">
+        <h2 class="text-base sm:text-lg font-bold tracking-tight text-gray-900 leading-snug">
+          <span class="text-[#c06c9b]">Action button.</span><br>
+          Do more. Wait less.
+        </h2>
+
+        <div class="mt-6 flex items-end justify-center">
+          <img
+            src="iphone16_learnmore6.avif"
+            alt="iPhone 16 Action button"
+            class="w-[235px] sm:w-[263px] h-auto object-contain block pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Card 7 (Full-Width): Apple Intelligence -->
+      <div class="md:col-span-2 rounded-3xl bg-white border border-gray-200/60 pt-9 sm:pt-11 pb-0 px-6 sm:px-10 flex flex-col items-center justify-between text-center overflow-hidden shadow-2xs">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold tracking-tight text-gray-900 leading-snug">
+            The first iPhone designed for
+            <span class="bg-gradient-to-r from-[#4f7df3] via-[#b45ec4] to-[#ea7b52] bg-clip-text text-transparent">
+              Apple Intelligence.
+            </span><br>
+            Personal, private, powerful.
+          </h2>
+          <p class="mt-1.5 text-[10px] text-gray-400">
+            Apple Intelligence starting in US English late 2024<sup class="text-[8px]"></sup>
+          </p>
+        </div>
+
+        <div class="mt-7 sm:mt-8 flex items-end justify-center">
+          <img
+            src="iphone16_learnmore7.webp"
+            onerror="this.onerror=null; this.src='iphone16_learnmore7.webp';"
+            alt="Apple Intelligence features on iPhone 16"
+            class="w-full max-w-[560px] sm:max-w-[624px] h-auto object-contain block pointer-events-none select-none"
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- Section 3: iPhone 16 Tech Specs -->
+  <section id="tech-specs" class="relative w-full bg-white text-gray-900 pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 border-t border-gray-200">
+    <div class="max-w-[960px] mx-auto">
+
+      <!-- Top Model Header & Product Cutout -->
+      <div class="flex flex-col items-center text-center mb-10 sm:mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-3">
+          iPhone 16
+        </h2>
+
+        <!-- Product Image (iphone16_buy1.webp on seamless white canvas) -->
+        <div class="my-2 flex items-center justify-center overflow-hidden">
+          <img
+            src="iphone16_buy1.webp"
+            alt="iPhone 16 Ultramarine"
+            class="w-[220px] sm:w-[260px] h-auto object-contain scale-110 block pointer-events-none select-none"
+          />
+        </div>
+
+        <!-- 5 Finish Color Dots -->
+        <!-- 5 Finish Color Dots -->
+        <div class="flex items-center justify-center gap-2.5 mt-2 mb-2">
+          <span class="w-3 h-3 rounded-full bg-[#4F68C6] ring-1 ring-gray-300" title="Ultramarine"></span>
+          <span class="w-3 h-3 rounded-full bg-[#68A8A6] ring-1 ring-gray-300" title="Teal"></span>
+          <span class="w-3 h-3 rounded-full bg-[#F3A8D0] ring-1 ring-gray-300" title="Pink"></span>
+          <span class="w-3 h-3 rounded-full bg-[#F5F5F7] ring-1 ring-gray-300" title="White"></span>
+          <span class="w-3 h-3 rounded-full bg-[#2B2C2E] ring-1 ring-gray-300" title="Black"></span>
+        </div>
+
+        <p class="text-[11px] text-gray-500">
+          Ultramarine, Teal, Pink, White, Black
+        </p>
+
+        <!-- Persian Pink Buy Pill -->
+        <a
+          href="iphone16_buy.html"
+          class="mt-4 px-6 py-1.5 rounded-full bg-[#F77FBE] hover:bg-[#D65F9E] text-white text-xs font-semibold transition-colors shadow-sm"
+        >
+          Buy
+        </a>
+      </div>
+
+      <!-- 3-Column Tech Specs Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+
+        <!-- Column 1: Display, Design, A18 Chip, Battery -->
+        <div class="rounded-2xl bg-[#f5f5f7] border border-gray-200/80 px-6 py-8 text-center flex flex-col justify-between">
+          <!-- Display -->
+          <div class="pb-6 border-b border-gray-200">
+            <div class="text-2xl sm:text-[26px] font-bold tracking-tight text-gray-900 leading-none">
+              6.1"<span class="text-xs font-normal text-gray-500 mx-1">or</span>6.7"
+            </div>
+            <p class="text-xs font-semibold text-gray-900 mt-2">Super Retina XDR display</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">OLED all-screen display</p>
+            <p class="text-[11px] text-gray-500 mt-1">True Tone &amp; Wide color (P3)</p>
+            <p class="text-[11px] text-gray-500 mt-1">Dynamic Island</p>
+          </div>
+
+          <!-- Design & Ceramic Shield -->
+          <div class="py-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900 leading-snug">
+              Aerospace-grade aluminum design with color-infused glass back
+            </p>
+            <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+              Latest-generation Ceramic Shield front, 2x tougher than any smartphone glass
+            </p>
+          </div>
+
+          <!-- Chip -->
+          <div class="py-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">A18 chip</p>
+            <p class="text-[11px] text-gray-500 mt-1">6-core CPU &nbsp;·&nbsp; 5-core GPU</p>
+          </div>
+
+          <!-- Battery -->
+          <div class="pt-6">
+            <p class="text-xs font-semibold text-gray-900 leading-snug">
+              Up to 22 hours video playback on iPhone 16
+            </p>
+            <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+              Up to 27 hours video playback on iPhone 16 Plus
+            </p>
+          </div>
+        </div>
+
+        <!-- Column 2: Advanced Dual-Camera System -->
+        <div class="rounded-2xl bg-[#f5f5f7] border border-gray-200/80 px-6 py-8 text-center flex flex-col justify-between">
+          <div class="pb-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">Advanced dual-camera system</p>
+            <p class="text-[11px] text-gray-500 mt-2">48MP Fusion Main</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">12MP Ultra Wide with autofocus</p>
+            <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+              ƒ/1.6 Main, ƒ/2.2 Ultra Wide aperture
+            </p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Camera Control</p>
+            <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+              Super-high-resolution photos (24MP and 48MP)
+            </p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Latest-generation Photographic Styles</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Dolby Vision up to 4K at 60 fps</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Spatial photos and videos</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Cinematic mode up to 4K HDR at 30 fps</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Action mode &amp; Wind noise reduction</p>
+            <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+              Next-generation portraits with Focus and Depth Control
+            </p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Macro photography</p>
+          </div>
+
+          <!-- Optical Zoom -->
+          <div class="pt-6">
+            <p class="text-xs font-semibold text-gray-900">.5x, 1x, 2x</p>
+            <p class="text-[11px] text-gray-500 mt-1">Optical-quality zoom options</p>
+          </div>
+        </div>
+
+        <!-- Column 3: Front Camera, Apple Intelligence, Safety, USB-C -->
+        <div class="rounded-2xl bg-[#f5f5f7] border border-gray-200/80 px-6 py-8 text-center flex flex-col justify-between">
+          <!-- Front Camera -->
+          <div class="pb-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">12MP TrueDepth front camera</p>
+            <p class="text-[11px] text-gray-500 mt-2">Autofocus with Focus Pixels</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Photonic Engine &amp; Deep Fusion</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Dolby Vision up to 4K at 60 fps</p>
+            <p class="text-[11px] text-gray-500 mt-1.5">Face ID authentication</p>
+          </div>
+
+          <!-- Apple Intelligence -->
+          <div class="py-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">Apple Intelligence</p>
+            <p class="text-[11px] text-gray-500 mt-1">Built-in personal intelligence</p>
+          </div>
+
+          <!-- Emergency SOS & Action Button -->
+          <div class="py-6 border-b border-gray-200">
+            <p class="text-xs font-semibold text-gray-900">Emergency SOS &amp; Action button</p>
+            <p class="text-[11px] text-gray-500 mt-1">Crash Detection &nbsp;·&nbsp; Customizable shortcuts</p>
+          </div>
+
+          <!-- Connectivity -->
+          <div class="pt-6">
+            <p class="text-xs font-semibold text-gray-900">USB-C</p>
+            <p class="text-[11px] text-gray-500 mt-1 leading-snug">
+              Supports charging and USB 2 data transfers
+            </p>
+            <p class="text-xs font-semibold text-gray-900 mt-3">Superfast 5G cellular &nbsp;·&nbsp; Wi-Fi 7</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Automatically select all Bento cards, Tech Specs header, and 3 Tech Specs columns
+      const revealTargets = document.querySelectorAll(
+        'section .grid > div, #tech-specs > div > div:first-child'
+      );
+
+      revealTargets.forEach((el, index) => {
+        el.classList.add('scroll-reveal');
+        // Subtle stagger delay for cards sitting side-by-side in a row
+        const stagger = (index % 3) * 110;
+        el.style.transitionDelay = `${stagger}ms`;
+      });
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target); // Keep visible once revealed
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        }
+      );
+
+      revealTargets.forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

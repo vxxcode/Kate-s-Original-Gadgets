@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="stylesheet" href="css/kg-shell.css">
+  <!-- Shared runtime: Supabase SDK (pinned), project config, data layer, page shell -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/kg-config.js"></script>
+  <script src="js/kg-core.js"></script>
+  <script src="js/kg-shell.js"></script>
+  <style>
+    :focus-visible { outline: 3px solid #C86D8B; outline-offset: 2px; }
+    button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+    img { max-width: 100%; }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Kate's Original Gadgets</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <div id="kg-header"></div>
+
+  <main class="flex-grow">
+    <!-- HERO / TITLE SECTION WITH FEATURED IMAGE -->
+    <section class="py-12 sm:py-16 bg-gradient-to-b from-[#FFF5F9] to-white border-b border-[#F77FBE]/25 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        
+        <!-- Left Text Content -->
+        <div class="text-center lg:text-left space-y-4">
+          <span class="inline-block px-3.5 py-1 bg-[#FFE6F0] text-[#D65F9E] rounded-full text-[11px] font-extrabold uppercase tracking-wider border border-[#F77FBE]/40">
+            Official Tech Retailer
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black text-[#D65F9E] tracking-tight leading-tight">
+            Authentic Tech.<br /> Premium Service.
+          </h1>
+          <p class="text-xs sm:text-base text-gray-600 leading-relaxed font-medium">
+            Kate's Original Gadgets is your premier retail destination for authentic smartphones, tablets, laptops, audio gear, and premium mobile accessories across 27 nationwide branches.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a href="shop_all.html" class="px-5 py-2.5 bg-[#F77FBE] text-white rounded-xl font-bold text-xs shadow-md shadow-[#F77FBE]/30 hover:bg-[#D65F9E] transition">
+              Browse Catalog
+            </a>
+            <a href="support.html" class="px-5 py-2.5 bg-white text-[#D65F9E] border border-[#F77FBE]/50 rounded-xl font-bold text-xs hover:border-[#F77FBE] hover:bg-[#FFF5F9] transition">
+              Contact Support
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Featured Image -->
+        <div class="relative group">
+          <div class="absolute -inset-1 bg-gradient-to-r from-[#F7A8CC] to-[#F77FBE] rounded-3xl blur opacity-25 group-hover:opacity-40 transition duration-300"></div>
+          <img src="kate1.jpg" alt="Kate's Original Gadgets" class="relative w-full h-auto rounded-2xl shadow-md border border-[#F77FBE]/40 object-cover" />
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STATS COUNTER GRID -->
+    <section class="py-10 bg-white border-b border-[#F77FBE]/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div class="p-4 bg-[#FFF5F9] rounded-2xl border border-[#F77FBE]/35">
+            <div class="text-2xl sm:text-3xl font-black text-[#F77FBE]">27+</div>
+            <div class="text-xs font-bold text-gray-700 mt-1">Retail Branches</div>
+          </div>
+          <div class="p-4 bg-[#FFF5F9] rounded-2xl border border-[#F77FBE]/35">
+            <div class="text-2xl sm:text-3xl font-black text-[#F77FBE]">100%</div>
+            <div class="text-xs font-bold text-gray-700 mt-1">Authentic Guarantee</div>
+          </div>
+          <div class="p-4 bg-[#FFF5F9] rounded-2xl border border-[#F77FBE]/35">
+            <div class="text-2xl sm:text-3xl font-black text-[#F77FBE]">50K+</div>
+            <div class="text-xs font-bold text-gray-700 mt-1">Satisfied Customers</div>
+          </div>
+          <div class="p-4 bg-[#FFF5F9] rounded-2xl border border-[#F77FBE]/35">
+            <div class="text-2xl sm:text-3xl font-black text-[#F77FBE]">100%</div>
+            <div class="text-xs font-bold text-gray-700 mt-1">Nationwide Delivery</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY & VALUES -->
+    <section class="py-16 bg-[#FFF5F9]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center mb-16">
+          <div class="space-y-4">
+            <h2 class="text-2xl sm:text-3xl font-black text-[#D65F9E] tracking-tight">
+              Our Story
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+              Founded with a mission to make genuine mobile technology accessible to every Filipino, Kate's Original Gadgets grew from a boutique gadget store into a trusted retail brand operating in top shopping centers nationwide.
+            </p>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+              Whether you are looking for the latest flagship smartphone, certified pre-owned devices, or essential charging accessories, we back every product with official store warranty and dedicated customer care.
+            </p>
+          </div>
+
+          <!-- Story Card Container -->
+          <div class="bg-white p-6 sm:p-8 rounded-2xl border border-[#F77FBE]/40 shadow-sm space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-[#F77FBE] text-white flex items-center justify-center font-bold text-xl shadow-md shadow-[#F77FBE]/30">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900">Why Customers Choose Kate's</h3>
+            <ul class="space-y-3 text-xs font-semibold text-gray-700">
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-circle-check text-[#F77FBE] text-sm"></i>
+                Direct sourcing for guaranteed original products
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-circle-check text-[#F77FBE] text-sm"></i>
+                Flexible payment options (COD, Installments, GCash)
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-circle-check text-[#F77FBE] text-sm"></i>
+                Fast in-store pickup &amp; secure door-to-door courier
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-circle-check text-[#F77FBE] text-sm"></i>
+                Responsive support via Messenger &amp; Phone line
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CORE PILLARS GRID -->
+        <div class="mb-10 text-center">
+          <h2 class="text-2xl sm:text-3xl font-black text-[#D65F9E] tracking-tight mb-2">
+            What We Stand For
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-600 font-medium">
+            Our commitment to giving you the best device purchasing experience.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-[#F77FBE]/40 shadow-sm text-center space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#FFE6F0] text-[#D65F9E] mx-auto flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="font-extrabold text-sm text-gray-900">Authenticity Guaranteed</h3>
+            <p class="text-xs text-gray-600 font-medium leading-relaxed">
+              No knock-offs or counterfeit items. Every product in our catalog comes from authorized distribution lines.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-[#F77FBE]/40 shadow-sm text-center space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#FFE6F0] text-[#D65F9E] mx-auto flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <h3 class="font-extrabold text-sm text-gray-900">Nationwide Express</h3>
+            <p class="text-xs text-gray-600 font-medium leading-relaxed">
+              Order online and get your items delivered safely anywhere in Luzon, Visayas, or Mindanao.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-[#F77FBE]/40 shadow-sm text-center space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#FFE6F0] text-[#D65F9E] mx-auto flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3 class="font-extrabold text-sm text-gray-900">Dedicated Service</h3>
+            <p class="text-xs text-gray-600 font-medium leading-relaxed">
+              Our team is ready to assist you with order tracking, device warranty claims, and store inquiries.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-14 bg-[#F77FBE] text-white text-center px-4">
+      <div class="max-w-2xl mx-auto space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-black">Ready to Upgrade Your Tech?</h2>
+        <p class="text-xs sm:text-sm text-white/95 font-medium">
+          Explore our catalog for the latest devices or reach out to our team for assistance.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="shop_all.html" class="px-6 py-3 bg-white text-[#D65F9E] rounded-xl font-bold text-xs shadow-md hover:bg-[#FFF5F9] transition">
+            Shop Products
+          </a>
+          <a href="support.html" class="px-6 py-3 bg-[#D65F9E] text-white rounded-xl font-bold text-xs border border-white/30 hover:bg-[#B54582] transition">
+            Contact Support
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#FFF5F9] border-t border-[#F77FBE]/30 text-gray-700 text-xs py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        
+        <!-- Col 1: Store Intro -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-[#D65F9E] font-extrabold text-base">
+            <i class="fa-solid fa-mobile-screen-button text-[#F77FBE]"></i> Kate's Original Gadgets
+          </div>
+          <p class="text-xs text-gray-600 leading-relaxed font-medium">
+            Your trusted gadget store, now with full store pickup and delivery nationwide! Authentic smartphones, audio gear, and tech accessories with store warranty.
+          </p>
+        </div>
+
+        <!-- Col 2: Locations -->
+        <div>
+          <h4 class="font-extrabold text-[#D65F9E] uppercase text-[11px] mb-3">Store Locations</h4>
+          <ul class="space-y-2 text-gray-600 font-medium">
+            <li>Greenhills Promenade Flagship</li>
+            <li>SM Megamall Cyberzone</li>
+            <li>SM Mall of Asia Branch</li>
+            <li>SM Lanang Premier Davao</li>
+            <li>Abreeza Mall Davao Branch</li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Accepted Payments -->
+        <div>
+          <h4 class="font-extrabold text-[#D65F9E] uppercase text-[11px] mb-3">Accepted Payments</h4>
+          <div class="flex flex-wrap gap-2 text-gray-800 font-bold text-xs">
+            <span class="px-2.5 py-1 bg-white rounded-md border border-[#F77FBE]/40">Cash on Delivery (COD)</span>
+            <span class="px-2.5 py-1 bg-white rounded-md border border-[#F77FBE]/40">GCash / PayMaya</span>
+            <span class="px-2.5 py-1 bg-white rounded-md border border-[#F77FBE]/40">Bank Transfer</span>
+          </div>
+        </div>
+
+        <!-- Col 4: Support Contact -->
+        <div>
+          <h4 class="font-extrabold text-[#D65F9E] uppercase text-[11px] mb-3">CUSTOMER SUPPORT</h4>
+          
+          <a href="tel:09558844392" class="flex items-center gap-2 text-xs font-bold text-gray-800 hover:text-[#D65F9E] transition mb-3 group">
+            <div class="w-6 h-6 rounded-lg bg-white border border-[#F77FBE]/40 flex items-center justify-center text-[#F77FBE] group-hover:bg-[#F77FBE] group-hover:text-white transition">
+              <i class="fa-solid fa-phone text-[10px]"></i>
+            </div>
+            <span>0955 884 4392</span>
+          </a>
+
+          <a href="https://m.me/katesoriginalgadgets" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F77FBE] hover:bg-[#D65F9E] text-white rounded-xl font-bold text-xs shadow-sm transition">
+            <i class="fa-brands fa-facebook-messenger"></i> Message Kate's Gadgets
+          </a>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="border-t border-[#F77FBE]/30 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500 text-[11px] font-medium">
+        <p>&copy; 2026 Kate's Original Gadgets. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

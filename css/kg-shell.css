@@ -1,0 +1,145 @@
+/* Shared header, menus, toasts and dialogs — loaded by every storefront page.
+   Colours match the landing page (Tailwind pinktheme palette + #F777BE header). */
+:root{--kg-header-h:64px;--kg-ink:#3D1223;--kg-pink:#F777BE;--kg-rose:#7B314E}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+#kg-header{position:sticky;top:0;z-index:60;min-height:var(--kg-header-h)}
+.kgh{position:relative;z-index:65;background:rgba(247,119,190,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.2);color:#fff;box-shadow:0 4px 12px rgba(61,18,35,.12)}
+.kgh-in{max-width:1400px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:14px}
+@media(min-width:640px){:root{--kg-header-h:68px}.kgh-brand img{width:44px;height:44px}.kgh-in{padding:12px 24px}}
+@media(min-width:768px){.kgh-in{justify-content:center;gap:32px}}
+.kgh a,.kgh button{color:inherit;font:inherit}
+.kgh-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.kgh-brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#000;border:1px solid rgba(255,255,255,.4)}
+.kgh-brand span{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.kgh-nav{display:none;align-items:center;gap:32px;font-weight:500;color:rgba(255,255,255,.9)}
+@media(min-width:768px){.kgh-nav{display:flex}}
+.kgh-nav a{text-decoration:none;padding:8px 0;transition:color .15s;border-bottom:2px solid transparent}
+.kgh-nav a:hover,.kgh-nav a.on{color:#fff;border-bottom-color:rgba(255,255,255,.85)}
+.kgh-actions{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.92)}
+.kgh-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:8px;border-radius:999px;background:none;border:0;cursor:pointer;text-decoration:none;transition:background .15s}
+.kgh-btn:hover{background:rgba(255,255,255,.16)}
+.kgh-btn svg{width:20px;height:20px}
+.kgh-badge{position:absolute;top:0;right:0;min-width:16px;height:16px;padding:0 4px;background:#831843;color:#fff;font-size:10px;font-weight:700;border-radius:999px;display:flex;align-items:center;justify-content:center;border:1px solid #fff}
+.kgh-badge[hidden]{display:none}
+.kgh-burger{display:inline-flex}@media(min-width:768px){.kgh-burger{display:none}}
+.kgh-acc{position:relative}
+.kgh-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;background:#fff;color:var(--kg-ink);border:1px solid #F8DDE5;border-radius:16px;box-shadow:0 18px 40px rgba(61,18,35,.22);padding:6px;display:none;z-index:70}
+.kgh-menu.open{display:block}
+.kgh-menu .who{padding:8px 12px 10px;border-bottom:1px solid #FCEEF2;margin-bottom:4px;font-size:12px}
+.kgh-menu .who b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.kgh-menu .who i{font-style:normal;color:#9E4665}
+.kgh-menu a,.kgh-menu button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:#592037;background:none;border:0;cursor:pointer;text-decoration:none}
+.kgh-menu a:hover,.kgh-menu button:hover{background:#FFF5F8}
+.kgh-menu .admin{color:#fff;background:var(--kg-rose);margin-bottom:4px}.kgh-menu .admin:hover{background:#592037}
+.kgh-menu hr{border:0;border-top:1px solid #FCEEF2;margin:4px 0}
+/* mobile drawer */
+.kgd{position:fixed;inset:0;z-index:80;display:none}
+.kgd.open{display:block}
+.kgd-bg{position:absolute;inset:0;background:rgba(61,18,35,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.kgd-panel{position:absolute;top:0;right:0;bottom:0;width:min(84vw,320px);background:#fff;color:var(--kg-ink);padding:18px 14px;overflow:auto;box-shadow:-12px 0 32px rgba(61,18,35,.25)}
+.kgd-panel a{display:block;padding:12px;border-radius:12px;font-weight:700;color:#592037;text-decoration:none}
+.kgd-panel a:hover{background:#FFF5F8}
+.kgd-panel .sub{padding-left:24px;font-weight:600;font-size:13px;color:#9E4665}
+.kgd-panel h6{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#C86D8B;margin:12px 12px 4px}
+/* mega menu */
+.kgm-bg{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+.kgm-bg.open{opacity:1;pointer-events:auto}
+.kgm{position:fixed;left:0;right:0;top:var(--kg-header-h);z-index:61;background:rgba(255,255,255,.97);border-bottom:1px solid #F8DDE5;box-shadow:0 18px 30px rgba(61,18,35,.12);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.2s}
+.kgm.open{opacity:1;transform:none;pointer-events:auto}
+.kgm-in{max-width:42rem;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:6px 32px}
+.kgm a{font-size:18px;font-weight:700;color:#111827;text-decoration:none;padding:3px 0}.kgm a:hover{color:#D65F9E}
+@media(max-width:767px){.kgm,.kgm-bg{display:none}}
+/* search overlay */
+.kgs{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;opacity:0;transition:opacity .2s}
+.kgs.open{display:block;opacity:1}
+.kgs-panel{background:#fff;padding:72px 16px 32px;border-bottom:1px solid #F8DDE5;box-shadow:0 20px 40px rgba(61,18,35,.18)}
+.kgs-in{max-width:48rem;margin:0 auto}
+.kgs form{display:flex;align-items:center;gap:12px}
+.kgs input{flex:1;font-size:20px;font-weight:700;color:#111827;border:0;outline:0;background:transparent;min-width:0}
+.kgs-res{margin-top:20px;padding-top:12px;border-top:1px solid #f1f1f1;display:grid;gap:4px}
+.kgs-res a{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#1f2937;font-weight:700;font-size:14px}
+.kgs-res a:hover{background:#FFF5F9;color:#D65F9E}.kgs-res small{font-weight:600;color:#6b7280;white-space:nowrap}
+.kgs-res p{font-size:12px;color:#9ca3af;padding:6px 12px}
+/* banner + footer */
+.kgb{background:#FFF7E6;border-bottom:1px solid #F5D58B;color:#7A5300;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:10px 16px;text-align:center}
+.kgb.err{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}
+.kgf{background:#fff;border-top:1px solid #F8DDE5;color:#7B314E;font-size:12px;text-align:center;padding:22px 16px;margin-top:40px}
+.kgf a{color:#9E4665;text-decoration:underline;margin:0 8px}
+/* toasts + confirm + condition pills + simulated-payment note */
+#kgToasts{position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:calc(100vw - 32px)}
+.kgt{pointer-events:auto;font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;padding:12px 16px;border-radius:16px;box-shadow:0 10px 30px rgba(61,18,35,.3);opacity:0;transform:translateY(8px);transition:.25s;max-width:320px}
+.kgt.show{opacity:1;transform:none}.kgt.success{background:#7B314E}.kgt.error{background:#dc2626}.kgt.info{background:#592037}
+.kgc{position:fixed;inset:0;z-index:9998;background:rgba(89,32,55,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.kgc-box{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(61,18,35,.35)}
+.kgc-box h3{margin:0 0 6px;font-size:15px;font-weight:800;color:#3D1223}.kgc-box p{margin:0 0 16px;font-size:12px;color:#592037;line-height:1.5}
+.kgc-row{display:flex;justify-content:flex-end;gap:8px}
+.kgc-row button{font:700 12px 'Plus Jakarta Sans',sans-serif;padding:9px 16px;border-radius:12px;cursor:pointer;border:1px solid #F8DDE5;background:#fff;color:#592037}
+.kgc-row button.ok{background:#7B314E;color:#fff;border-color:#7B314E}.kgc-row button.danger{background:#dc2626;border-color:#dc2626;color:#fff}
+.kgcond{display:inline-block;font:800 9px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap;vertical-align:middle}
+.kgcond.new{background:#D1FAE5;color:#065F46}.kgcond.preowned{background:#FCEEF2;color:#7B314E;border:1px solid #E297AF}
+.kgcond-grade{font-size:10px;font-weight:700;margin-left:6px;vertical-align:middle}
+.kg-sim{background:#FFF7E6;border:1px solid #F5D58B;color:#7A5300;border-radius:12px;padding:8px 12px;font-size:11px;font-weight:700}
+.kg-role-admin [data-customer-only]{display:none!important}
+
+/* ---------- shared slide-over cart + sign-in popup (same on every page) ---------- */
+.kgx{position:fixed;inset:0;z-index:9000;display:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#592037}
+.kgx.show{display:block}
+.kgx-bg{position:absolute;inset:0;background:rgba(61,18,35,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.kgx.open .kgx-bg{opacity:1}
+.kgx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;background:linear-gradient(90deg,#F8DDE5,#FCEEF2,#F8DDE5);border-bottom:1px solid #F8DDE5}
+.kgx-head h3{margin:0;font-size:14px;font-weight:800;color:#592037}
+.kgx-pill{background:#F3C0D0;color:#592037;font-size:10px;font-weight:800;padding:2px 9px;border-radius:99px;border:1px solid #fff;margin-left:8px}
+.kgx-x{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.7);color:#592037;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.kgx-x:hover{background:#fff}
+/* cart drawer */
+.kgx-panel{position:absolute;top:0;right:0;bottom:0;width:100%;max-width:440px;background:#fff;display:flex;flex-direction:column;box-shadow:-18px 0 40px rgba(61,18,35,.25);transform:translateX(100%);transition:transform .3s}
+.kgx.open .kgx-panel{transform:none}
+.kgc-list{flex:1;overflow-y:auto;padding:16px 20px;display:grid;gap:12px;align-content:start}
+.kgc-empty{text-align:center;padding:48px 8px;font-size:12px;font-weight:700}
+.kgc-empty i{display:block;font-size:30px;color:#E297AF;margin-bottom:8px}
+.kgc-empty a{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:#7B314E;text-decoration:underline}
+.kgc-line{display:flex;gap:12px;align-items:center;padding:12px;background:#FFF5F8;border:1px solid #F8DDE5;border-radius:16px}
+.kgc-line.bad{border-color:#FCA5A5}
+.kgc-line img{width:48px;height:48px;border-radius:12px;object-fit:cover;background:#fff;flex-shrink:0}
+.kgc-info{flex:1;min-width:0}.kgc-info h4{margin:0 0 2px;font-size:12px;font-weight:800;color:#592037;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kgc-info p{margin:0;font-size:11px;color:#7B314E}.kgc-info b{font-size:12px;font-weight:900;color:#592037}.kgc-info .warn{color:#DC2626;font-weight:800}
+.kgc-ctl{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.kgc-qty{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.kgc-qty button{width:24px;height:24px;border-radius:6px;border:1px solid #F8DDE5;background:#fff;color:#592037;font-weight:800;cursor:pointer}
+.kgc-qty button:hover{background:#FCEEF2}
+.kgc-rm{border:0;background:none;color:#C86D8B;font-size:10px;font-weight:800;cursor:pointer;padding:0}.kgc-rm:hover{color:#DC2626}
+.kgc-foot{padding:18px 20px;border-top:1px solid #F8DDE5;background:#FFF5F8;display:grid;gap:12px}
+.kgc-sum{font-size:12px;display:grid;gap:6px}.kgc-sum div{display:flex;justify-content:space-between;gap:10px}
+.kgc-sum .tot{font-size:14px;font-weight:800;padding-top:8px;border-top:1px solid #F8DDE5}
+.kgc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kgc-btns a,.kgc-btns button{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:12px;font:800 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:none;border:1px solid #F8DDE5;background:#fff;color:#592037;transition:.15s}
+.kgc-btns a:hover{background:#FCEEF2}
+.kgc-btns button{background:#7B314E;border-color:#7B314E;color:#fff;box-shadow:0 4px 10px rgba(123,49,78,.25)}.kgc-btns button:hover{background:#592037}
+/* sign-in / register popup */
+.kgx-center{align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.kgx-center.show{display:flex}
+.kga{position:relative;width:100%;max-width:440px;background:#fff;border:1px solid #F8DDE5;border-radius:24px;box-shadow:0 24px 60px rgba(61,18,35,.35);overflow:hidden;transform:scale(.95);opacity:0;transition:.25s;margin:auto}
+.kgx.open .kga{transform:none;opacity:1}
+.kga-top{background:linear-gradient(90deg,#F8DDE5,#FCEEF2,#F8DDE5);padding:22px 22px 0;border-bottom:1px solid #F8DDE5;position:relative}
+.kga-top .kgx-x{position:absolute;top:14px;right:14px}
+.kga-brand{display:flex;gap:12px;align-items:center}
+.kga-ico{width:40px;height:40px;border-radius:12px;background:#F3C0D0;border:1px solid #fff;display:flex;align-items:center;justify-content:center;color:#592037;font-size:16px}
+.kga-brand h3{margin:0;font-size:15px;font-weight:800;color:#592037}.kga-brand p{margin:2px 0 0;font-size:11px;color:#7B314E}
+.kga-tabs{display:flex;margin-top:18px}
+.kga-tabs button{flex:1;padding:10px 0;font:700 12px 'Plus Jakarta Sans',sans-serif;border:0;border-bottom:2px solid transparent;background:none;color:#9E4665;cursor:pointer}
+.kga-tabs button.on{border-bottom-color:#7B314E;color:#592037}
+.kga-body{padding:22px}
+.kga-body form{display:grid;gap:14px}.kga-body form[hidden]{display:none}
+.kga-body label{display:block;font-size:11px;font-weight:800;color:#592037;margin-bottom:4px}
+.kga-row{display:flex;justify-content:space-between;align-items:center}.kga-row a{font-size:11px;font-weight:700;color:#9E4665}
+.kga-f{position:relative}.kga-f i.l{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#C86D8B;font-size:12px}
+.kga-f input{width:100%;padding:11px 38px 11px 34px;background:#FFF5F8;border:1px solid #F8DDE5;border-radius:12px;font:500 12px 'Plus Jakarta Sans',sans-serif;color:#592037;outline:none}
+.kga-f input:focus{background:#fff;border-color:#E297AF}
+.kga-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:#C86D8B;cursor:pointer;padding:4px}
+.kga-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:0;border-radius:12px;background:#7B314E;color:#fff;font:800 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(123,49,78,.25)}
+.kga-go:hover:not(:disabled){background:#592037}.kga-go:disabled{opacity:.7;cursor:wait}
+.kga-msg{font-size:12px;font-weight:700;border-radius:12px;padding:9px 12px;background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5}
+.kga-msg.ok{background:#D1FAE5;color:#065F46;border-color:#6EE7B7}.kga-msg[hidden]{display:none}
+body.kgx-lock{overflow:hidden}
+.kgx,.kgx *,.kgx *::before,.kgx *::after,.kgh,.kgh *,.kgd *,.kgm *,.kgs *{box-sizing:border-box}
+.kgx button,.kgx input,.kgx a{font-family:inherit}
